@@ -1,0 +1,132 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import AirportLogo from '@components/Airport/AirportLogo.astro';
+import AirportPriceSummary from '@components/Airport/AirportPriceSummary.astro';
+import AirportPriceTable from '@components/Airport/AirportPriceTable.astro';
+import AirportAffiliateCTA from '@components/Airport/AirportAffiliateCTA.astro';
+import AirportSourceNote from '@components/Airport/AirportSourceNote.astro';
+import { AIRPORTS } from '@data/airports';
+import { enrichAirport, formatPrice } from '@utils/airports';
+
+export function getStaticPaths() {
+  return AIRPORTS.map((brand) => ({
+    params: { slug: brand.reviewSlug },
+    props: { brand },
+  }));
+}
+
+const { brand } = Astro.props;
+const airport = enrichAirport(brand);
+
+const title = `${airport.name}（${airport.englishName}）2026机场评测：套餐价格、${airport.routeSummary}与优缺点分析`;
+const description = `基于 2026 年 12 月公开资料深度解析${airport.name}月付/年付套餐价格、优惠码 ${airport.couponCode}、${airport.routeSummary}、${airport.protocols.join('/')} 协议兼容与适用场景。`;
+
+const answerSummary = `${airport.name}（${airport.englishName}）采用${airport.routeSummary}架构，公开参考资料标注 ${airport.nodeCountText}，支持 ${airport.protocols.join('、')} 协议。月付原价 ${formatPrice(airport.entryMonthlyOriginal)} 起${airport.entryMonthlyDiscounted ? `（配合优惠码 ${airport.couponCode} 折后参考 ${formatPrice(airport.entryMonthlyDiscounted)}/月起）` : `（支持优惠码 ${airport.couponCode}）`}。适合${airport.scenarios.slice(0, 2).join('、')}等场景；套餐与实时折扣请以官网结算为准。`;
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '机场深度评测', url: '/reviews/' },
+  { name: `${airport.name}评测`, url: `/reviews/${airport.reviewSlug}/` },
+];
+---
+
+<ArticleLayout
+  title={title}
+  description={description}
+  category={`机场深度评测 · ${airport.name}`}
+  pubDate={new Date('2026-12-07')}
+  updatedDate={new Date(airport.updatedAt)}
+  readingTime="7 分钟"
+  answerSummary={answerSummary}
+  breadcrumbs={breadcrumbs}
+  faq={airport.faq}
+  tags={[airport.name, airport.englishName, airport.routeSummary, '2026机场推荐', '机场评测']}
+  schemaType="BlogPosting"
+>
+  <AirportSourceNote
+    sourceIds={airport.sources}
+    collectedAt={airport.collectedAt}
+    conflicts={airport.conflicts}
+  />
+
+  <h2>一、品牌基本介绍</h2>
+  <p>{airport.introduction}</p>
+
+  <h2>二、2026 套餐价格明细（与全站数据库实时同步）</h2>
+  <p>
+    以下表格直接读取机速研究所统一套餐数据库，严格区分月付、季付、半年付、年付与一次性实际支付金额，原价与优惠价同步标明。
+  </p>
+
+  <AirportPriceTable plans={airport.planItems} showBrandColumn={false} />
+
+  <h2>三、线路架构、节点规模与协议支持</h2>
+  <ul>
+    <li><strong>线路架构：</strong>{airport.routes.join(' + ')}</li>
+    <li><strong>节点规模：</strong>参考资料标注 {airport.nodeCountText}</li>
+    <li><strong>支持协议：</strong>{airport.protocols.join(' / ')}</li>
+    {airport.multiplier && <li><strong>流量倍率：</strong>参考资料标注 {airport.multiplier}</li>}
+    {airport.deviceLimit && <li><strong>设备策略：</strong>{airport.deviceLimit}</li>}
+    <li><strong>兼容客户端：</strong>{airport.supportedClients.join('、')}</li>
+  </ul>
+
+  <h2>四、核心优势与使用注意事项</h2>
+  <h3>核心优势</h3>
+  <ul>
+    {airport.advantages.map((item) => <li>{item}</li>)}
+  </ul>
+
+  <h3>限制与购买注意事项</h3>
+  <ul>
+    {airport.limitations.map((item) => <li>{item}</li>)}
+  </ul>
+
+  <h2>五、适用场景与购买建议</h2>
+  <p>
+    综合公开参考资料，<strong>{airport.name}</strong> 较契合以下人群与场景：{airport.scenarios.join('；')}。由于不同地区电信、联通、移动宽带在晚高峰（20:00–23:30）的路由表现存在个体差异，建议首次购买优先选择月付套餐，验证本地网络稳定后再考虑长周期方案。
+  </p>
+
+  <h2>六、优惠码与官方注册入口</h2>
+  <p>
+    公开参考页面记录的优惠码为 <code>{airport.couponCode}</code>（{airport.discountNote}）。您可通过右侧或下方官方推广入口前往核对官网实时套餐，或返回 <a href={`/brands/${airport.slug}/`}>{airport.name}独立品牌档案页</a> 查看完整结构化参数。
+  </p>
+
+  <div style="margin: 1.5rem 0;">
+    <AirportAffiliateCTA
+      slug={airport.slug}
+      label="查看官方套餐"
+      variant="primary"
+      showDisclosure={true}
+    />
+  </div>
+
+  <!-- 侧边栏品牌同步档案卡 -->
+  <div slot="sidebar" class="sidebar-module">
+    <div class="sidebar-module-title">BRAND SNAPSHOT // 品牌档案</div>
+    <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.9rem;">
+      <AirportLogo src={airport.logo} name={airport.name} slug={airport.slug} size={46} />
+      <div>
+        <a href={`/brands/${airport.slug}/`} style="font-weight: 800; font-size: 1.08rem;">
+          {airport.name}
+        </a>
+        <div class="mono" style="font-size: 0.72rem; color: var(--text-muted);">
+          {airport.englishName} · {airport.nodeCountText}
+        </div>
+      </div>
+    </div>
+
+    <AirportPriceSummary airport={airport} />
+
+    <div style="display: flex; flex-direction: column; gap: 0.55rem; margin-top: 1rem;">
+      <AirportAffiliateCTA
+        slug={airport.slug}
+        label="查看官方套餐"
+        variant="primary"
+        size="sm"
+        fullWidth={true}
+        showDisclosure={true}
+      />
+      <a href={`/brands/${airport.slug}/`} class="btn btn-dark btn-sm">查看品牌档案页</a>
+      <a href="/pricing/" class="btn btn-outline btn-sm">横向对比 12 家价格</a>
+    </div>
+  </div>
+</ArticleLayout>

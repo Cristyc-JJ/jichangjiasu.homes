@@ -1,0 +1,54 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Navigation/Breadcrumbs.astro';
+import BrandDossierCard from '@components/Brand/BrandDossierCard.astro';
+import { SITE } from '@data/site';
+import { getCandidateAirports } from '@utils/airports';
+import { buildBreadcrumbSchema, buildItemListSchema } from '@utils/seo';
+
+const airports = getCandidateAirports();
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '机场品牌大全', url: '/brands/' },
+];
+
+const jsonLd = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildItemListSchema(
+    '2026机场品牌大全（首批 12 家）',
+    '机速研究所首批正式建档收录的 12 家机场品牌档案目录',
+    airports.map((a, idx) => ({
+      name: `${a.name} (${a.englishName})`,
+      url: `/brands/${a.slug}/`,
+      position: idx + 1,
+    }))
+  ),
+];
+---
+
+<BaseLayout
+  title={`机场品牌大全：12家机场服务、套餐与线路资料 - ${SITE.name}`}
+  description="机速研究所 2026 机场品牌大全：首批正式收录边缘节点、速界、快狸、可信云、光年梯、极连云、云界线、大佬云、环球梯、闪电鼠、榴莲云、神行加速共 12 家品牌独立档案。"
+  jsonLd={jsonLd}
+>
+  <section class="section-compact surface-grid">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <div class="eyebrow">BRAND ARCHIVE // 12 BRANDS DIRECTORY</div>
+      <h1 style="margin-top: 0.75rem;">机场品牌档案与服务资料库</h1>
+      <p class="lead" style="margin-top: 0.85rem; max-width: 66ch;">
+        全部品牌资料由统一数据库管理。点击品牌 Logo 或名称可进入本站独立档案页，点击「前往机场官网」则通过推广入口前往对应品牌官网核对实时套餐。
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="border-bottom: none;">
+    <div class="container">
+      <div class="grid-editorial-3">
+        {airports.map((airport) => (
+          <BrandDossierCard airport={airport} />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

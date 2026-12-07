@@ -1,0 +1,63 @@
+---
+export interface TocItem {
+  id: string;
+  label: string;
+}
+
+interface Props {
+  items: TocItem[];
+  ariaLabel?: string;
+}
+
+const { items, ariaLabel = '页面章节导航' } = Astro.props;
+---
+
+<nav class="section-toc-bar" aria-label={ariaLabel} data-section-toc>
+  {items.map((item, idx) => (
+    <a
+      href={`#${item.id}`}
+      class:list={['section-toc-link', { 'is-active': idx === 0 }]}
+      data-toc-target={item.id}
+    >
+      {item.label}
+    </a>
+  ))}
+</nav>
+
+<script>
+  const tocNav = document.querySelector<HTMLElement>('[data-section-toc]');
+  if (tocNav) {
+    const links = Array.from(tocNav.querySelectorAll<HTMLAnchorElement>('[data-toc-target]'));
+    const targets = links
+      .map((link) => {
+        const id = link.dataset.tocTarget;
+        const el = id ? document.getElementById(id) : null;
+        return el ? { id, el, link } : null;
+      })
+      .filter((x): x is { id: string; el: HTMLElement; link: HTMLAnchorElement } => Boolean(x));
+
+    if (targets.length > 0 && 'IntersectionObserver' in window) {
+      const setActive = (activeId: string) => {
+        for (const t of targets) {
+          t.link.classList.toggle('is-active', t.id === activeId);
+        }
+      };
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((e) => e.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+          if (visible.length > 0) {
+            setActive(visible[0].target.id);
+          }
+        },
+        { rootMargin: '-120px 0px -58% 0px', threshold: 0.01 }
+      );
+
+      for (const t of targets) {
+        observer.observe(t.el);
+      }
+    }
+  }
+</script>

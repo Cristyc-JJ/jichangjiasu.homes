@@ -1,0 +1,68 @@
+---
+interface Props {
+  placeholder?: string;
+}
+
+const { placeholder = '搜索机场品牌、IEPL/IPLC、Clash Verge Rev、套餐价格或故障排查...' } = Astro.props;
+---
+
+<div class="pagefind-wrap" data-pagefind-ignore>
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+  <div id="pagefind-search-container"></div>
+  <noscript>
+    <p>站内全文检索需要浏览器启用 JavaScript。</p>
+  </noscript>
+</div>
+
+<style is:global>
+  .pagefind-wrap {
+    --pagefind-ui-scale: 0.96;
+    --pagefind-ui-primary: #1d7088;
+    --pagefind-ui-text: #0b2538;
+    --pagefind-ui-background: rgba(255, 255, 255, 0.92);
+    --pagefind-ui-border: rgba(11, 37, 56, 0.14);
+    --pagefind-ui-tag: #e5f3f8;
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: 999px;
+    --pagefind-ui-font: var(--font-sans);
+  }
+</style>
+
+<script is:inline define:vars={{ placeholder }}>
+  window.addEventListener('DOMContentLoaded', () => {
+    const script = document.createElement('script');
+    script.src = '/pagefind/pagefind-ui.js';
+    script.onload = () => {
+      if (typeof window.PagefindUI === 'function') {
+        const ui = new window.PagefindUI({
+          element: '#pagefind-search-container',
+          showSubResults: true,
+          showImages: false,
+          translations: {
+            placeholder,
+            clear_search: '清空',
+            load_more: '加载更多结果',
+            search_label: '站内全文搜索',
+            zero_results: '未找到与 “[SEARCH_TERM]” 相关的结果',
+            many_results: '共找到 [COUNT] 条与 “[SEARCH_TERM]” 相关的结果',
+            one_result: '找到 1 条与 “[SEARCH_TERM]” 相关的结果',
+          },
+        });
+
+        const params = new URLSearchParams(window.location.search);
+        const q = params.get('q');
+        if (q) {
+          ui.triggerSearch(q);
+        }
+      }
+    };
+    script.onerror = () => {
+      const el = document.getElementById('pagefind-search-container');
+      if (el) {
+        el.innerHTML =
+          '<div class="disclosure-bar"><div><strong>本地开发提示：</strong>Pagefind 索引文件在执行 <code>npm run build</code> 后生成。构建后预览即可使用完整全文检索。</div></div>';
+      }
+    };
+    document.head.appendChild(script);
+  });
+</script>

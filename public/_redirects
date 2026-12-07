@@ -1,0 +1,3 @@
+# Cloudflare Pages 301 Redirects: www -> apex non-www
+https://www.jichangjiasu.homes/* https://jichangjiasu.homes/:splat 301
+http://www.jichangjiasu.homes/* https://jichangjiasu.homes/:splat 301

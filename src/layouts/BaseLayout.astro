@@ -1,0 +1,262 @@
+---
+import '@styles/design-tokens.css';
+import '@styles/beach-theme.css';
+import '@styles/ocean-background.css';
+import '@styles/typography.css';
+import '@styles/layout.css';
+import '@styles/navigation.css';
+import '@styles/hero-coast.css';
+import '@styles/airport-cards.css';
+import '@styles/ranking-layout.css';
+import '@styles/motion-effects.css';
+import '@styles/footer-theme.css';
+import '@styles/responsive.css';
+
+import SiteHeader from '@components/Header/SiteHeader.astro';
+import SiteFooter from '@components/Footer/SiteFooter.astro';
+import { SITE } from '@data/site';
+import { buildOrganizationSchema, buildWebPageSchema, buildWebSiteSchema } from '@utils/seo';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown> | null>;
+  noindexOverride?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  jsonLd,
+  noindexOverride,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, SITE.domain).toString();
+const shouldNoIndex = noindexOverride ?? !(import.meta.env.PROD && SITE.isProductionIndexable);
+
+const schemas: Record<string, unknown>[] = [
+  buildOrganizationSchema(),
+  buildWebSiteSchema(),
+  buildWebPageSchema({
+    title,
+    description,
+    url: canonicalUrl,
+  }),
+];
+
+if (jsonLd) {
+  if (Array.isArray(jsonLd)) {
+    for (const item of jsonLd) {
+      if (item) schemas.push(item);
+    }
+  } else {
+    schemas.push(jsonLd);
+  }
+}
+---
+
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} RSS`} href="/rss.xml" />
+
+    {shouldNoIndex ? (
+      <meta name="robots" content="noindex, nofollow" />
+    ) : (
+      <meta name="robots" content="index, follow" />
+    )}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    {schemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+
+    <script is:inline>
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('js-enabled');
+      }
+    </script>
+  </head>
+  <body>
+    <!-- 顶部阅读滚动进度条 -->
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+    </div>
+
+    <!-- 全站海岸摄影氛围背景与柔和光斑层 -->
+    <div class="beach-ambient-layer" aria-hidden="true">
+      <div class="beach-ambient-photo"></div>
+      <div class="beach-ambient-veil"></div>
+      <div class="beach-orb beach-orb-1"></div>
+      <div class="beach-orb beach-orb-2"></div>
+      <div class="beach-orb beach-orb-3"></div>
+      <div class="ambient-wave-layer">
+        <svg class="ambient-wave-svg ambient-wave-1" viewBox="0 0 2880 140" preserveAspectRatio="none">
+          <path
+            d="M0,78 C360,26 720,126 1080,74 C1440,22 1800,122 2160,70 C2520,24 2700,98 2880,78 L2880,140 L0,140 Z"
+            fill="rgba(126, 200, 227, 0.22)"
+          />
+        </svg>
+        <svg class="ambient-wave-svg ambient-wave-2" viewBox="0 0 2880 140" preserveAspectRatio="none">
+          <path
+            d="M0,96 C420,56 840,134 1260,90 C1680,46 2100,128 2520,84 C2700,64 2790,94 2880,96 L2880,140 L0,140 Z"
+            fill="rgba(56, 163, 157, 0.14)"
+          />
+        </svg>
+      </div>
+    </div>
+
+    <SiteHeader currentPath={Astro.url.pathname} />
+    <main id="main-content" data-pagefind-body>
+      <slot />
+    </main>
+    <SiteFooter />
+
+    <script>
+      // 轻量级阅读进度条、滚动渐显、排名数字动画与 Hero 细腻视差（尊重 prefers-reduced-motion）
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. 顶部滚动进度条
+      const progressBar = document.getElementById('scrollProgressBar');
+      if (progressBar) {
+        let pTicking = false;
+        const updateProgress = () => {
+          const doc = document.documentElement;
+          const scrollTop = window.scrollY || doc.scrollTop;
+          const maxScroll = Math.max(doc.scrollHeight - window.innerHeight, 1);
+          const pct = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100));
+          progressBar.style.width = `${pct.toFixed(1)}%`;
+          pTicking = false;
+        };
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (!pTicking) {
+              window.requestAnimationFrame(updateProgress);
+              pTicking = true;
+            }
+          },
+          { passive: true }
+        );
+        updateProgress();
+      }
+
+      if (!reduced) {
+        // 2. 模块滚动渐显
+        const revealEls = document.querySelectorAll<HTMLElement>('[data-reveal]');
+        if (revealEls.length > 0 && 'IntersectionObserver' in window) {
+          const io = new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-revealed');
+                  io.unobserve(entry.target);
+                }
+              }
+            },
+            { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+          );
+          revealEls.forEach((el) => io.observe(el));
+        } else {
+          revealEls.forEach((el) => el.classList.add('is-revealed'));
+        }
+
+        // 3. 排名数字轻量入场动画
+        const countEls = document.querySelectorAll<HTMLElement>('[data-count]');
+        if (countEls.length > 0 && 'IntersectionObserver' in window) {
+          const countIo = new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                const el = entry.target as HTMLElement;
+                const target = Number(el.dataset.count ?? '0');
+                const pad = Number(el.dataset.pad ?? '2');
+                const suffix = el.dataset.suffix ?? '';
+                if (!Number.isFinite(target) || target <= 0) {
+                  countIo.unobserve(el);
+                  continue;
+                }
+                const start = performance.now();
+                const duration = 420;
+                const step = (now: number) => {
+                  const t = Math.min(1, (now - start) / duration);
+                  const eased = 1 - Math.pow(1 - t, 3);
+                  const val = Math.max(1, Math.round(eased * target));
+                  el.textContent = `${String(val).padStart(pad, '0')}${suffix}`;
+                  if (t < 1) {
+                    window.requestAnimationFrame(step);
+                  } else {
+                    el.textContent = `${String(target).padStart(pad, '0')}${suffix}`;
+                  }
+                };
+                window.requestAnimationFrame(step);
+                countIo.unobserve(el);
+              }
+            },
+            { threshold: 0.4 }
+          );
+          countEls.forEach((el) => countIo.observe(el));
+        }
+
+        // 4. 滑动海浪视差与波浪起伏特效（始终启用）
+      }
+
+      const rootEl = document.documentElement;
+      const heroBg = document.getElementById('heroParallaxBg');
+      let waveTicking = false;
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!waveTicking) {
+            window.requestAnimationFrame(() => {
+              const y = window.scrollY || 0;
+              rootEl.style.setProperty('--scroll-y', `${Math.min(y, 700)}px`);
+              const bob = Math.sin(y * 0.012) * 8;
+              rootEl.style.setProperty('--scroll-wave-bob', `${bob.toFixed(1)}px`);
+              rootEl.classList.add('wave-scroll-active');
+              if (heroBg && window.innerWidth > 900) {
+                heroBg.style.transform = `translate3d(0, ${Math.min(y, 700) * 0.14}px, 0) scale(1.05)`;
+              }
+              waveTicking = false;
+            });
+            waveTicking = true;
+          }
+        },
+        { passive: true }
+      );
+
+      // 5. 点击海浪涟漪特效（全局轻量水波纹）
+      document.addEventListener(
+        'pointerdown',
+        (e) => {
+          if (e.button !== 0 && e.pointerType === 'mouse') return;
+          const ripple = document.createElement('span');
+          ripple.className = 'ocean-click-ripple';
+          ripple.style.left = `${e.clientX}px`;
+          ripple.style.top = `${e.clientY}px`;
+          document.body.appendChild(ripple);
+          ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
+          window.setTimeout(() => ripple.remove(), 800);
+        },
+        { passive: true }
+      );
+    </script>
+  </body>
+</html>

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" fill="none">
+  <defs>
+    <!-- Luminous Summer Sky -->
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8FD3F4"/>
+      <stop offset="48%" stop-color="#C8ECFB"/>
+      <stop offset="82%" stop-color="#EAF7FD"/>
+      <stop offset="100%" stop-color="#FFF5E6"/>
+    </linearGradient>
+
+    <!-- Sunlit Warm Glow -->
+    <radialGradient id="sunGlow" cx="1220" cy="210" r="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF5" stop-opacity="0.98"/>
+      <stop offset="28%" stop-color="#FFE9BF" stop-opacity="0.72"/>
+      <stop offset="62%" stop-color="#FFD4B2" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFD4B2" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Ocean Turquoise & Cerulean Layers -->
+    <linearGradient id="oceanFar" x1="0" y1="455" x2="0" y2="700" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E88B5"/>
+      <stop offset="45%" stop-color="#22A7C6"/>
+      <stop offset="100%" stop-color="#48C9C3"/>
+    </linearGradient>
+
+    <linearGradient id="oceanShallow" x1="0" y1="580" x2="1600" y2="780" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5FD4CE" stop-opacity="0.82"/>
+      <stop offset="55%" stop-color="#8DE3D9" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#B9F0E6" stop-opacity="0.85"/>
+    </linearGradient>
+
+    <!-- Warm Beach Sand -->
+    <linearGradient id="sandGrad" x1="0" y1="710" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7EFE2"/>
+      <stop offset="55%" stop-color="#F3E5D0"/>
+      <stop offset="100%" stop-color="#EBD7BC"/>
+    </linearGradient>
+
+    <!-- Water Shimmer Path -->
+    <linearGradient id="shimmerPath" x1="1220" y1="460" x2="1120" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF5" stop-opacity="0.8"/>
+      <stop offset="55%" stop-color="#FFF7DF" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#FFF7DF" stop-opacity="0"/>
+    </linearGradient>
+
+    <filter id="softCloud" x="-10%" y="-20%" width="120%" height="140%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="1600" height="560" fill="url(#skyGrad)"/>
+  <circle cx="1220" cy="210" r="390" fill="url(#sunGlow)"/>
+  <circle cx="1220" cy="205" r="46" fill="#FFFDF7" opacity="0.92" filter="url(#softGlow)"/>
+
+  <!-- Airy Summer Clouds -->
+  <g opacity="0.72" filter="url(#softCloud)">
+    <ellipse cx="320" cy="175" rx="220" ry="44" fill="#FFFFFF"/>
+    <ellipse cx="470" cy="190" rx="160" ry="34" fill="#FFFFFF"/>
+    <ellipse cx="940" cy="140" rx="190" ry="32" fill="#FFFFFF"/>
+    <ellipse cx="1410" cy="255" rx="210" ry="38" fill="#FFF8EE"/>
+  </g>
+
+  <!-- Distant Coastal Island Silhouette -->
+  <path d="M1040 462 C1110 412, 1188 408, 1272 430 C1342 448, 1418 424, 1510 456 L1510 470 L1040 470 Z" fill="#6BB8CC" opacity="0.48"/>
+  <path d="M880 464 C940 436, 995 438, 1055 464 Z" fill="#8CCAE0" opacity="0.4"/>
+
+  <!-- Deep & Mid Ocean -->
+  <rect x="0" y="460" width="1600" height="270" fill="url(#oceanFar)"/>
+
+  <!-- Sunlit Water Reflections -->
+  <path d="M1140 462 L1300 462 L1380 740 L980 740 Z" fill="url(#shimmerPath)" opacity="0.52"/>
+  <g stroke="#FFFDF5" stroke-linecap="round" opacity="0.62">
+    <line x1="1155" y1="485" x2="1285" y2="485" stroke-width="3"/>
+    <line x1="1125" y1="510" x2="1310" y2="510" stroke-width="2.5" opacity="0.78"/>
+    <line x1="1100" y1="540" x2="1335" y2="540" stroke-width="2.2" opacity="0.65"/>
+    <line x1="1065" y1="576" x2="1290" y2="576" stroke-width="2" opacity="0.5"/>
+    <line x1="1115" y1="612" x2="1265" y2="612" stroke-width="1.8" opacity="0.45"/>
+  </g>
+
+  <!-- Turquoise Rolling Shallow Waves -->
+  <path d="M0 578 C 280 546, 540 608, 860 578 C 1160 550, 1380 595, 1600 568 L 1600 780 L 0 780 Z" fill="url(#oceanShallow)"/>
+  <path d="M0 640 C 310 612, 620 676, 980 644 C 1260 618, 1440 658, 1600 636 L 1600 810 L 0 810 Z" fill="#9EE9DF" opacity="0.55"/>
+
+  <!-- Seafoam Wave Crest Lines -->
+  <path d="M0 688 C 320 654, 650 726, 1020 688 C 1280 662, 1460 704, 1600 680" stroke="#FFFFFF" stroke-width="5" stroke-opacity="0.78" fill="none"/>
+  <path d="M0 714 C 340 684, 680 752, 1060 716 C 1310 692, 1475 726, 1600 706" stroke="#FFFFFF" stroke-width="2.6" stroke-opacity="0.55" fill="none"/>
+
+  <!-- Warm Sunlit Sandy Shoreline -->
+  <path d="M0 732 C 330 696, 680 766, 1060 728 C 1320 702, 1470 738, 1600 718 L 1600 900 L 0 900 Z" fill="url(#sandGrad)"/>
+  <path d="M0 732 C 330 696, 680 766, 1060 728 C 1320 702, 1470 738, 1600 718" stroke="#FFFFFF" stroke-width="7" stroke-opacity="0.88" fill="none"/>
+</svg>

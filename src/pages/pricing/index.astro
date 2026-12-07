@@ -1,0 +1,99 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Navigation/Breadcrumbs.astro';
+import AirportPriceTable from '@components/Airport/AirportPriceTable.astro';
+import AirportSourceNote from '@components/Airport/AirportSourceNote.astro';
+import AirportLogo from '@components/Airport/AirportLogo.astro';
+import AirportAffiliateCTA from '@components/Airport/AirportAffiliateCTA.astro';
+import { SITE } from '@data/site';
+import { COUPONS } from '@data/coupons';
+import { AIRPORTS } from '@data/airports';
+import { PRICE_CONFLICTS } from '@data/airport-sources';
+import { buildBreadcrumbSchema } from '@utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '机场套餐价格对比', url: '/pricing/' },
+];
+
+function getBrand(slug: string) {
+  return AIRPORTS.find((a) => a.slug === slug);
+}
+---
+
+<BaseLayout
+  title={`2026机场套餐价格对比：月付、年付与流量方案 - ${SITE.name}`}
+  description="机速研究所 2026 机场完整套餐价格总表：覆盖 12 家品牌月付、季付、半年付、年付与一次性套餐实际支付金额、原价与优惠价对比、优惠码及多来源差异记录。"
+  jsonLd={buildBreadcrumbSchema(breadcrumbs)}
+>
+  <section class="section-compact surface-grid">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <div class="eyebrow">PRICING DATABASE // 12 BRANDS · 32 PLANS</div>
+      <h1 style="margin-top: 0.75rem;">机场套餐价格与流量对比</h1>
+      <p class="lead" style="margin-top: 0.85rem; max-width: 68ch;">
+        严格区分月付、季付、半年付、年付与一次性实际支付金额，原价与优惠价同步展示，绝不将年付折算月均冒充月付。
+      </p>
+    </div>
+  </section>
+
+  <section class="section" data-reveal>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-index">01 / COMPLETE PLANS MATRIX</span>
+          <h2>12 家品牌完整套餐价格总表</h2>
+        </div>
+      </div>
+
+      <AirportPriceTable showTabs={true} />
+
+      <div style="margin-top: 1.5rem;">
+        <AirportSourceNote conflicts={PRICE_CONFLICTS} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section surface-ocean-mist" style="border-bottom: none;" data-reveal>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-index">02 / COUPONS ARCHIVE</span>
+          <h2>12 家品牌优惠码汇总（价格记录日期：2026-12-07）</h2>
+          <p class="section-desc">优惠码适用范围与实际折后金额以各品牌官网实时结算页为准。</p>
+        </div>
+      </div>
+
+      <div class="grid-editorial-3">
+        {COUPONS.map((c) => {
+          const brand = getBrand(c.airportSlug);
+          return (
+            <article class="card-dossier">
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+                  <div style="display: flex; align-items: center; gap: 0.6rem;">
+                    {brand && <AirportLogo src={brand.logo} name={brand.name} slug={brand.slug} size={34} />}
+                    <strong>
+                      <a href={`/brands/${c.airportSlug}/`}>{c.brandName}</a>
+                    </strong>
+                  </div>
+                  <span class="tag tag-orange">{c.discountLabel}</span>
+                </div>
+                <div class="coupon-pill" style="margin-top: 0.85rem;">
+                  <span>CODE: {c.code}</span>
+                </div>
+                <p style="margin-top: 0.65rem; font-size: 0.84rem; color: var(--text-secondary);">
+                  {c.scope}
+                </p>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 0.7rem; border-top: 1px solid var(--border-subtle);">
+                <span class="mono" style="font-size: 0.72rem; color: var(--text-muted);">记录：{c.sourceDate}</span>
+                {brand && <AirportAffiliateCTA slug={brand.slug} label="前往机场官网" variant="outline" size="sm" />}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

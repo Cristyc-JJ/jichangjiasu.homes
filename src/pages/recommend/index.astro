@@ -1,0 +1,226 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Navigation/Breadcrumbs.astro';
+import SectionToc from '@components/Navigation/SectionToc.astro';
+import AirportPickCard from '@components/Airport/AirportPickCard.astro';
+import PricingMatrix from '@components/Pricing/PricingMatrix.astro';
+import ArticleStrip from '@components/Article/ArticleStrip.astro';
+import { SITE } from '@data/site';
+import { KEYWORD_MAP } from '@data/keywords';
+import { getCandidateAirports } from '@utils/airports';
+import { buildBreadcrumbSchema } from '@utils/seo';
+
+const candidateAirports = getCandidateAirports();
+const articles = await getCollection('articles');
+const guides = await getCollection('guides');
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '2026机场推荐', url: '/recommend/' },
+];
+
+const tocItems = [
+  { id: 'direct-answer', label: '开篇直接结论' },
+  { id: 'scenario-selector', label: '按需求 30 秒速选' },
+  { id: 'brand-roster', label: '12 家候选品牌' },
+  { id: 'compare-matrix', label: '套餐速查表' },
+  { id: 'buying-guides', label: '选购专题指南' },
+  { id: 'topic-matrix', label: '关键词矩阵' },
+];
+
+const scenarios = [
+  {
+    badge: '办公 / 研发 / AI 工具',
+    title: '追求晚高峰稳定与低抖动',
+    advice: '重点核查目标品牌官网是否标注 IEPL / IPLC 专线、国内多地 BGP 入口及 1x 倍率，优先选择月付实测晚高峰 20:00–23:30 表现。',
+    ctaLabel: '阅读稳定机场选型方法 →',
+    ctaHref: '/articles/stable-airport-selection-2026/',
+  },
+  {
+    badge: '预算敏感 / 日常影音',
+    title: '10–25 元月付高性价比',
+    advice: '核对每 GB 折合单价与是否支持 Hysteria 2 弱网协议；切勿因年付超低折扣一次锁死，始终坚持按月续费控制风险。',
+    ctaLabel: '阅读便宜机场避坑指南 →',
+    ctaHref: '/articles/budget-airport-guide-2026/',
+  },
+  {
+    badge: '轻度查资料 / 第二备用',
+    title: '每月用量 < 30GB 或容灾备用',
+    advice: '进入品牌官方套餐页优先确认是否提供「不限时按量一次性流量包」，作为主力专线之外的应急备用订阅最划算。',
+    ctaLabel: '对比月付、年付与一次性包 →',
+    ctaHref: '/guides/monthly-vs-yearly-airport-plans/',
+  },
+  {
+    badge: '零基础新手 / 全平台设备',
+    title: '开箱即用与客户端兼容',
+    advice: '确认品牌提供标准 Clash/Mihomo 与 Shadowrocket 订阅链接，配合 Clash Verge Rev 或小火箭 3 分钟完成分流配置。',
+    ctaLabel: '查看新手 6 步核对清单 →',
+    ctaHref: '/guides/beginner-airport-buying-guide/',
+  },
+];
+---
+
+<BaseLayout
+  title={`2026机场推荐：稳定性、套餐价格与品牌选择指南 - ${SITE.name}`}
+  description="机速研究所 2026 机场推荐核心指南：开篇直给选型结论，提供按需求 30 秒速选思路、首批 12 家建档品牌档案、套餐核验表与选购专题。"
+  jsonLd={buildBreadcrumbSchema(breadcrumbs)}
+>
+  <section class="section-compact surface-grid">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <div class="eyebrow">OCEAN BREEZE // 2026 RECOMMEND HUB</div>
+      <h1 style="margin-top: 0.75rem;">2026机场推荐与选购指南</h1>
+      <p class="lead" style="margin-top: 0.9rem; max-width: 66ch;">
+        不卖弄玄学跑分、不虚构套餐参数。本页先给 2026 年最实用的选型结论与按场景速选路径，再汇总首批 12 家正式建档品牌档案与官方套餐入口。
+      </p>
+    </div>
+  </section>
+
+  <SectionToc items={tocItems} ariaLabel="2026机场推荐章节目录" />
+
+  <!-- 01 / Answer-First 开篇直接结论 -->
+  <section id="direct-answer" class="section-compact" data-reveal>
+    <div class="container">
+      <div class="answer-first-box" style="margin: 0;">
+        <div class="answer-first-label">ANSWER-FIRST // 2026 机场推荐直接结论</div>
+        <p style="font-size: 1rem; color: var(--ocean-deep); font-weight: 600;">
+          2026 年选机场请遵循「三步铁律」：第一，先确定用途（稳定办公看 IEPL/IPLC 专线，省钱影音看 BGP + Hysteria 2，轻度备用看不限时按量包）；第二，确认主力节点为 1x 透明倍率且兼容 Clash Verge Rev / Shadowrocket；第三，<strong>首次购买一律只选月付或低门槛体验包</strong>，在本地运营商晚高峰实测满意后再考虑季付。
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1rem;">
+          <a href="/ranking/" class="btn btn-primary btn-sm">查看 12 家候选排行榜 →</a>
+          <a href="/pricing/" class="btn btn-outline btn-sm">横向核对套餐价格表</a>
+          <a href="/tutorials/clash-verge-rev-guide/" class="btn btn-outline btn-sm">Clash Verge Rev 教程</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 / 按需求 30 秒速选 -->
+  <section id="scenario-selector" class="section" data-reveal>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-index">01 / QUICK SCENARIO SELECTOR</span>
+          <h2>不知道怎么选？按需求 30 秒快速定位</h2>
+        </div>
+      </div>
+
+      <div class="grid-editorial-2">
+        {scenarios.map((item) => (
+          <article class="card-dossier">
+            <div>
+              <span class="tag tag-blue">{item.badge}</span>
+              <h3 style="margin-top: 0.7rem;">{item.title}</h3>
+              <p style="margin-top: 0.55rem; font-size: 0.9rem; color: var(--text-secondary);">
+                {item.advice}
+              </p>
+            </div>
+            <div>
+              <a href={item.ctaHref} style="font-size: 0.88rem; font-weight: 700; color: var(--ocean-primary);">
+                {item.ctaLabel}
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / 首批 12 家建档品牌 -->
+  <section id="brand-roster" class="section surface-ocean-mist" data-reveal>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-index">02 / 12 CANDIDATE BRANDS</span>
+          <h2>首批 12 家正式建档机场品牌</h2>
+          <p class="section-desc">按初始入库序号（#01–#12）展示，点击 Logo 或名称看本站档案，点击按钮直达官方推广注册入口。</p>
+        </div>
+        <a href="/ranking/" class="btn btn-primary btn-sm">进入可筛选排行榜 →</a>
+      </div>
+
+      <div class="grid-editorial-3">
+        {candidateAirports.map((airport) => (
+          <AirportPickCard airport={airport} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 / 套餐速查表 -->
+  <section id="compare-matrix" class="section" data-reveal>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-index">03 / PLANS MATRIX</span>
+          <h2>12 家品牌套餐核验与官方入口速查表</h2>
+        </div>
+      </div>
+      <PricingMatrix primaryOnly={true} />
+    </div>
+  </section>
+
+  <!-- 05 / 专题指南 -->
+  <section id="buying-guides" class="section surface-sand-warm" data-reveal>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-index">04 / DEEP GUIDES</span>
+          <h2>2026 核心选购专题文章</h2>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+        {[...articles, ...guides].map((item, idx) => (
+          <ArticleStrip
+            href={`/${item.collection}/${item.id}/`}
+            title={item.data.title}
+            description={item.data.description}
+            category={item.data.category}
+            updatedDate={item.data.updatedDate}
+            index={idx + 1}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 / 关键词矩阵 -->
+  <section id="topic-matrix" class="section" style="border-bottom: none;" data-reveal>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-index">05 / TOPIC ARCHITECTURE</span>
+          <h2>2026 机场推荐内容矩阵索引</h2>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="telemetry-table">
+          <thead>
+            <tr>
+              <th>主题关键词</th>
+              <th>层级</th>
+              <th>核心解决意图</th>
+              <th>专属页面</th>
+            </tr>
+          </thead>
+          <tbody>
+            {KEYWORD_MAP.map((row) => (
+              <tr>
+                <td><strong>{row.keyword}</strong></td>
+                <td><span class="tag">{row.tier}</span></td>
+                <td>{row.intent}</td>
+                <td>
+                  <a href={row.targetUrl} class="mono" style="color: var(--ocean-primary); font-weight: 700;">
+                    {row.targetUrl} →
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

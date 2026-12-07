@@ -1,0 +1,180 @@
+---
+import AirportLogo from '@components/Airport/AirportLogo.astro';
+import AirportAffiliateCTA from '@components/Airport/AirportAffiliateCTA.astro';
+import { AIRPORTS } from '@data/airports';
+import { PLANS, type AirportPlan } from '@data/plans';
+import { formatPrice } from '@utils/airports';
+
+interface Props {
+  plans?: AirportPlan[];
+  showBrandColumn?: boolean;
+  primaryOnly?: boolean;
+  limit?: number;
+  showTabs?: boolean;
+}
+
+const {
+  plans = PLANS,
+  showBrandColumn = true,
+  primaryOnly = false,
+  limit,
+  showTabs = false,
+} = Astro.props;
+
+let list = showTabs ? plans : (primaryOnly ? plans.filter((p) => p.isPrimaryDisplay) : plans);
+if (limit && !showTabs) list = list.slice(0, limit);
+
+function getBrand(slug: string) {
+  return AIRPORTS.find((a) => a.slug === slug);
+}
+
+function getBillingFlags(plan: AirportPlan): string {
+  const flags: string[] = [];
+  if (plan.monthlyPrice !== null) flags.push('monthly');
+  if (plan.yearlyPrice !== null) flags.push('yearly');
+  if (plan.oneTimePrice !== null) flags.push('onetime');
+  if (flags.length === 0) flags.push(plan.billingPeriod);
+  return flags.join(' ');
+}
+---
+
+<div data-pricing-widget>
+  {showTabs && (
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1.15rem;">
+      <div class="coast-tabs" role="tablist" aria-label="套餐周期筛选">
+        <button type="button" class="coast-tab-btn is-active" data-billing-tab="all" role="tab" aria-selected="true">
+          全部主力套餐
+        </button>
+        <button type="button" class="coast-tab-btn" data-billing-tab="monthly" role="tab" aria-selected="false">
+          月付方案
+        </button>
+        <button type="button" class="coast-tab-btn" data-billing-tab="yearly" role="tab" aria-selected="false">
+          年付方案
+        </button>
+        <button type="button" class="coast-tab-btn" data-billing-tab="onetime" role="tab" aria-selected="false">
+          一次性按量
+        </button>
+      </div>
+      <span class="mono" style="font-size: 0.74rem; color: var(--text-muted);">
+        支持横向滚动核对多周期官方原价与优惠码
+      </span>
+    </div>
+  )}
+
+  <div class="table-scroll">
+    <table class="telemetry-table">
+      <thead>
+        <tr>
+          {showBrandColumn && <th>品牌</th>}
+          <th>套餐名称</th>
+          <th>流量</th>
+          <th>月付</th>
+          <th>季付</th>
+          <th>半年付</th>
+          <th>年付</th>
+          <th>一次性</th>
+          <th>优惠码 / 优惠价</th>
+          <th>线路</th>
+          <th>官网入口</th>
+        </tr>
+      </thead>
+      <tbody>
+        {list.map((plan) => {
+          const brand = getBrand(plan.airportSlug);
+          return (
+            <tr
+              data-billing-flags={getBillingFlags(plan)}
+              data-primary={plan.isPrimaryDisplay ? 'true' : 'false'}
+              style={showTabs && primaryOnly && !plan.isPrimaryDisplay ? 'display: none;' : undefined}
+            >
+              {showBrandColumn && (
+                <td>
+                  {brand ? (
+                    <div style="display: flex; align-items: center; gap: 0.55rem; min-width: 120px;">
+                      <AirportLogo src={brand.logo} name={brand.name} slug={brand.slug} size={32} />
+                      <a href={`/brands/${brand.slug}/`} style="font-weight: 700; color: var(--coast-navy);">
+                        {brand.name}
+                      </a>
+                    </div>
+                  ) : (
+                    plan.airportSlug
+                  )}
+                </td>
+              )}
+              <td>
+                <strong style="color: var(--coast-navy);">{plan.planName}</strong>
+                {plan.note && (
+                  <span style="display: block; font-size: 0.72rem; color: var(--text-muted); margin-top: 0.15rem;">
+                    {plan.note}
+                  </span>
+                )}
+              </td>
+              <td class="mono" style="white-space: nowrap;">
+                {plan.trafficLabel}
+                {plan.multiplier && (
+                  <span style="display: block; font-size: 0.72rem; color: var(--text-muted);">
+                    倍率 {plan.multiplier}
+                  </span>
+                )}
+              </td>
+              <td class="mono" style="white-space: nowrap;">
+                <strong>{formatPrice(plan.monthlyPrice)}</strong>
+              </td>
+              <td class="mono" style="white-space: nowrap;">{formatPrice(plan.quarterlyPrice)}</td>
+              <td class="mono" style="white-space: nowrap;">{formatPrice(plan.halfYearlyPrice)}</td>
+              <td class="mono" style="white-space: nowrap;">{formatPrice(plan.yearlyPrice)}</td>
+              <td class="mono" style="white-space: nowrap;">{formatPrice(plan.oneTimePrice)}</td>
+              <td>
+                {plan.discountCode ? (
+                  <span class="coupon-pill" style="padding: 0.2rem 0.6rem;">{plan.discountCode}</span>
+                ) : (
+                  '—'
+                )}
+                {plan.discountLabel && (
+                  <span style="display: block; font-size: 0.72rem; color: var(--coast-coral-hover); margin-top: 0.2rem; font-weight: 650;">
+                    {plan.discountLabel}
+                  </span>
+                )}
+              </td>
+              <td style="font-size: 0.8rem; color: var(--text-secondary);">
+                {brand?.routeSummary ?? '—'}
+              </td>
+              <td>
+                {brand && (
+                  <AirportAffiliateCTA slug={brand.slug} label="查看官方套餐" variant="outline" size="sm" />
+                )}
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{showTabs && (
+  <script>
+    document.querySelectorAll('[data-pricing-widget]').forEach((widget) => {
+      const tabs = widget.querySelectorAll<HTMLButtonElement>('[data-billing-tab]');
+      const rows = widget.querySelectorAll<HTMLTableRowElement>('tbody tr');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.billingTab ?? 'all';
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+
+          rows.forEach((row) => {
+            const flags = (row.dataset.billingFlags ?? '').split(' ');
+            const isPrimary = row.dataset.primary === 'true';
+            const show = target === 'all' ? isPrimary : flags.includes(target);
+            row.style.display = show ? '' : 'none';
+          });
+        });
+      });
+    });
+  </script>
+)}

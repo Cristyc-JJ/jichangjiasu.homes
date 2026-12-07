@@ -1,0 +1,99 @@
+---
+import AirportLogo from '@components/Airport/AirportLogo.astro';
+import AirportAffiliateCTA from '@components/Airport/AirportAffiliateCTA.astro';
+import { formatPrice, type EnrichedAirport } from '@utils/airports';
+
+interface Props {
+  airport: EnrichedAirport;
+}
+
+const { airport } = Astro.props;
+const orderStr = String(airport.order).padStart(2, '0');
+---
+
+<article class="airport-card">
+  <div>
+    <!-- 顶部：排名 + 路线类型 -->
+    <div class="airport-card-top">
+      <span class="airport-card-rank">#{orderStr}</span>
+      <span class="tag tag-blue">{airport.routeSummary}</span>
+    </div>
+
+    <!-- 品牌识别：Logo + 中英文名 -->
+    <div class="airport-card-brand">
+      <AirportLogo src={airport.logo} name={airport.name} slug={airport.slug} size={44} />
+      <div style="min-width: 0;">
+        <h3 class="airport-card-name">
+          <a href={`/brands/${airport.slug}/`}>{airport.name}</a>
+        </h3>
+        <div class="airport-card-en">{airport.englishName}</div>
+      </div>
+    </div>
+
+    <!-- 一句话介绍（统一 2 行高度） -->
+    <p class="airport-card-tagline" title={airport.tagline}>
+      {airport.tagline}
+    </p>
+
+    <!-- 核心参数微网格：节点数量 & 流量/设备 -->
+    <div class="airport-card-specs">
+      <div class="airport-spec-cell">
+        <span class="airport-spec-label">节点规模</span>
+        <span class="airport-spec-val">{airport.nodeCountText}</span>
+      </div>
+      <div class="airport-spec-cell">
+        <span class="airport-spec-label">设备 / 倍率</span>
+        <span class="airport-spec-val">
+          {airport.deviceLimit ?? '多设备'}{airport.multiplier ? ` · ${airport.multiplier}` : ''}
+        </span>
+      </div>
+    </div>
+
+    <!-- 协议标签 -->
+    <div class="airport-card-tags">
+      {airport.protocols.slice(0, 3).map((protocol) => (
+        <span class="tag">{protocol}</span>
+      ))}
+      {airport.isHttpEntry && (
+        <span class="tag tag-gold" title="官方推广入口为 HTTP 明文地址，注册请注意连接安全">
+          HTTP 入口注意安全
+        </span>
+      )}
+    </div>
+  </div>
+
+  <!-- 底部：月付价格、优惠价、优惠码 + 统一按钮排布 -->
+  <div class="airport-card-bottom">
+    <div class="airport-card-price-row">
+      <div>
+        <div style="display: flex; align-items: baseline; gap: 0.45rem; flex-wrap: wrap;">
+          <span class="mono" style="font-size: 1.24rem; font-weight: 850; color: var(--coast-navy);">
+            {formatPrice(airport.entryMonthlyOriginal, '/月')}
+          </span>
+          {airport.entryMonthlyDiscounted && (
+            <span class="mono" style="font-size: 0.78rem; font-weight: 700; color: var(--coast-coral-hover);">
+              折后 {formatPrice(airport.entryMonthlyDiscounted)}
+            </span>
+          )}
+        </div>
+        {airport.entryTrafficText && (
+          <div class="mono" style="font-size: 0.72rem; color: var(--text-muted); margin-top: 0.1rem;">
+            起步 {airport.entryTrafficText}
+          </div>
+        )}
+      </div>
+
+      {airport.couponCode && (
+        <span class="coupon-pill" title="官方参考优惠码">
+          码: {airport.couponCode}
+        </span>
+      )}
+    </div>
+
+    <div class="airport-card-actions">
+      <a href={`/brands/${airport.slug}/`} class="btn btn-outline btn-sm">详情</a>
+      <a href={`/reviews/${airport.reviewSlug}/`} class="btn btn-dark btn-sm">评测</a>
+      <AirportAffiliateCTA slug={airport.slug} label="注册体验" variant="primary" size="sm" fullWidth={true} hideHttpWarning={true} />
+    </div>
+  </div>
+</article>

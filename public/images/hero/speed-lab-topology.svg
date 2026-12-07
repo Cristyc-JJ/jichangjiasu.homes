@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" fill="none" role="img" aria-label="机速研究所网络加速线路图谱与遥测轨迹">
+  <defs>
+    <pattern id="labGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#111315" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="signalGrad" x1="60" y1="360" x2="640" y2="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0066FF"/>
+      <stop offset="55%" stop-color="#111315"/>
+      <stop offset="100%" stop-color="#FF4D00"/>
+    </linearGradient>
+    <linearGradient id="trackOrange" x1="120" y1="320" x2="620" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF4D00" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#FF4D00" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Base lab surface -->
+  <rect x="0" y="0" width="720" height="460" rx="4" fill="#F2F0E8"/>
+  <rect x="0" y="0" width="720" height="460" rx="4" fill="url(#labGrid)"/>
+
+  <!-- Technical frame ticks -->
+  <path d="M24 24H52M24 24V52M696 24H668M696 24V52M24 436H52M24 436V408M696 436H668M696 436V408" stroke="#111315" stroke-width="1.5"/>
+
+  <!-- Telemetry axis labels -->
+  <text x="40" y="54" fill="#5A5F6A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.5">SPEED LAB // TOPOLOGY MAP 2026</text>
+  <text x="530" y="54" fill="#FF4D00" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1.2">IEPL / IPLC / BGP</text>
+
+  <!-- Secondary route curves -->
+  <path d="M72 344 C 190 344, 240 248, 368 232 C 482 218, 540 162, 644 156" stroke="#111315" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <path d="M72 344 C 210 388, 340 352, 464 282 C 542 238, 594 218, 644 212" stroke="#0066FF" stroke-opacity="0.45" stroke-width="1.75" stroke-dasharray="3 4"/>
+
+  <!-- Primary acceleration trajectory -->
+  <path d="M72 344 C 174 344, 212 184, 348 164 C 464 147, 526 112, 644 96" stroke="url(#trackOrange)" stroke-width="10" stroke-linecap="round" opacity="0.28"/>
+  <path d="M72 344 C 174 344, 212 184, 348 164 C 464 147, 526 112, 644 96" stroke="url(#signalGrad)" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Telemetry vertical markers -->
+  <line x1="216" y1="220" x2="216" y2="390" stroke="#111315" stroke-opacity="0.14" stroke-dasharray="2 3"/>
+  <line x1="348" y1="164" x2="348" y2="390" stroke="#111315" stroke-opacity="0.14" stroke-dasharray="2 3"/>
+  <line x1="516" y1="124" x2="516" y2="390" stroke="#111315" stroke-opacity="0.14" stroke-dasharray="2 3"/>
+
+  <!-- Nodes -->
+  <!-- Entry node -->
+  <circle cx="72" cy="344" r="10" fill="#FAF9F5" stroke="#0066FF" stroke-width="3"/>
+  <circle cx="72" cy="344" r="3.5" fill="#0066FF"/>
+  <rect x="44" y="364" width="84" height="24" rx="2" fill="#111315"/>
+  <text x="54" y="380" fill="#FAF9F5" font-family="ui-monospace, monospace" font-size="10">ENTRY · CN</text>
+
+  <!-- Relay node -->
+  <circle cx="216" cy="236" r="7" fill="#FAF9F5" stroke="#111315" stroke-width="2.5"/>
+  <text x="180" y="214" fill="#111315" font-family="ui-monospace, monospace" font-size="10" font-weight="600">BGP RELAY</text>
+
+  <!-- Core IEPL node -->
+  <circle cx="348" cy="164" r="11" fill="#FAF9F5" stroke="#FF4D00" stroke-width="3"/>
+  <circle cx="348" cy="164" r="4" fill="#FF4D00"/>
+  <rect x="304" y="122" width="112" height="24" rx="2" fill="#FF4D00"/>
+  <text x="314" y="138" fill="#FAF9F5" font-family="ui-monospace, monospace" font-size="10" font-weight="700">IEPL CORE · HK</text>
+
+  <!-- Exit nodes -->
+  <circle cx="644" cy="96" r="8" fill="#FF4D00"/>
+  <text x="580" y="84" fill="#111315" font-family="ui-monospace, monospace" font-size="10" font-weight="700">EXIT · JP / SG</text>
+
+  <circle cx="644" cy="156" r="6" fill="#111315"/>
+  <text x="588" y="146" fill="#5A5F6A" font-family="ui-monospace, monospace" font-size="10">EXIT · US / TW</text>
+
+  <circle cx="644" cy="212" r="6" fill="#0066FF"/>
+  <text x="588" y="232" fill="#0066FF" font-family="ui-monospace, monospace" font-size="10">EXIT · EU / UK</text>
+
+  <!-- Bottom telemetry bar -->
+  <rect x="40" y="400" width="640" height="26" fill="#111315"/>
+  <text x="54" y="417" fill="#FAF9F5" font-family="ui-monospace, monospace" font-size="10">PROTOCOLS: SS-2022 · TROJAN · VLESS-REALITY · HYSTERIA 2</text>
+  <text x="556" y="417" fill="#FF4D00" font-family="ui-monospace, monospace" font-size="10" font-weight="700">REF: 2026-Q4</text>
+</svg>

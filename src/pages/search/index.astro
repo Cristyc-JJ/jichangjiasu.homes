@@ -1,0 +1,36 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Navigation/Breadcrumbs.astro';
+import PagefindSearch from '@components/Search/PagefindSearch.astro';
+import { SITE } from '@data/site';
+import { buildBreadcrumbSchema } from '@utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '全站搜索', url: '/search/' },
+];
+---
+
+<BaseLayout
+  title={`全站全文搜索 | ${SITE.name}`}
+  description="通过 Pagefind 毫秒级全文检索机速研究所全部机场品牌档案、深度评测、套餐价格、客户端教程与线路协议知识库。"
+  jsonLd={buildBreadcrumbSchema(breadcrumbs)}
+  noindexOverride={true}
+>
+  <section class="section-compact surface-grid">
+    <div class="container-narrow">
+      <Breadcrumbs items={breadcrumbs} />
+      <div class="eyebrow">PAGEFIND // FULL-TEXT SEARCH</div>
+      <h1 style="margin-top: 0.75rem;">全站全文检索</h1>
+      <p class="lead" style="margin-top: 0.75rem;">
+        支持中文分词检索机场品牌、IEPL/IPLC 线路、Clash Verge Rev、优惠码、流量倍率与故障排查文档。
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="border-bottom: none;">
+    <div class="container-narrow">
+      <PagefindSearch />
+    </div>
+  </section>
+</BaseLayout>

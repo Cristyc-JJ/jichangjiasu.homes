@@ -1,0 +1,34 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Navigation/Breadcrumbs.astro';
+import { SITE } from '@data/site';
+import { buildBreadcrumbSchema } from '@utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '免责声明', url: '/disclaimer/' },
+];
+---
+
+<BaseLayout
+  title={`免责声明 | ${SITE.name}`}
+  description="机速研究所免责声明：关于网络加速技术资料、价格时效性及合法合规使用的边界说明。"
+  jsonLd={buildBreadcrumbSchema(breadcrumbs)}
+>
+  <section class="section-compact surface-grid">
+    <div class="container-narrow">
+      <Breadcrumbs items={breadcrumbs} />
+      <h1>免责声明</h1>
+    </div>
+  </section>
+  <section class="section" style="border-bottom: none;">
+    <div class="container-narrow prose">
+      <p>本站所发布的所有文章、品牌档案、价格对比与客户端配置教程仅用于网络技术交流、学术资料检索与跨境办公网络加速信息参考。</p>
+      <ul>
+        <li>各第三方服务商的套餐定价、线路架构、退款政策与服务可用性可能随时调整，请以服务商官网结账页实时公告为准。</li>
+        <li>本站不构成任何服务可用性担保，不承担因第三方服务商停运、路由波动或个人不当使用所产生的任何直接或间接损失。</li>
+        <li>请严格遵守所在地法律法规，合法合规使用网络技术与工具。</li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

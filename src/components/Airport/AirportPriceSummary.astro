@@ -1,0 +1,36 @@
+---
+import { formatPrice, type EnrichedAirport } from '@utils/airports';
+
+interface Props {
+  airport: EnrichedAirport;
+  inverse?: boolean;
+}
+
+const { airport, inverse = false } = Astro.props;
+const mainColor = inverse ? '#ffffff' : 'var(--ocean-deep)';
+const subColor = inverse ? 'rgba(235, 248, 255, 0.82)' : 'var(--text-muted)';
+const accentColor = inverse ? '#fef08a' : '#c84b2c';
+---
+
+<div class="price-summary-box">
+  <div style="display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap;">
+    <span class="mono" style={`font-size: 1.32rem; font-weight: 800; color: ${mainColor};`}>
+      {formatPrice(airport.entryMonthlyOriginal, '/月起')}
+    </span>
+    {airport.entryMonthlyDiscounted && (
+      <span
+        class="mono"
+        style={`font-size: 0.8rem; font-weight: 700; color: ${accentColor};`}
+        title="使用参考页面优惠码后的折后参考价"
+      >
+        优惠价 {formatPrice(airport.entryMonthlyDiscounted, '/月起')}
+      </span>
+    )}
+  </div>
+
+  <div style={`display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin-top: 0.25rem; font-size: 0.76rem; color: ${subColor};`}>
+    {airport.entryTrafficText && <span class="mono">{airport.entryTrafficText}</span>}
+    {airport.multiplier && <span class="mono">· 倍率 {airport.multiplier}</span>}
+    <span class="mono">· 优惠码 {airport.couponCode}</span>
+  </div>
+</div>

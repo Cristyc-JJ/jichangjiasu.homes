@@ -1,0 +1,75 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Navigation/Breadcrumbs.astro';
+import { SITE } from '@data/site';
+import { buildBreadcrumbSchema } from '@utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '数据更新日志', url: '/changelog/' },
+];
+
+const logs = [
+  {
+    date: '2026-12-07',
+    version: 'V2.1',
+    changes: [
+      '完成 12 家机场品牌真实 WebP Logo 本地化导入（public/images/brands/）并记录双来源 URL',
+      '正式导入 12 家品牌完整套餐价格数据库（32 项分周期记录）、优惠码、线路架构、协议与多来源价格冲突记录（边缘节点年付/一次性、速界活动低价）',
+      '建立 AirportLogo、AirportInfoCard、AirportPriceTable、AirportPriceSummary、AirportAffiliateCTA、AirportSourceNote 六大统一数据组件，全站首页/排行榜/品牌详情/套餐总表/12 篇深度评测实现单一数据源实时同步',
+      '为榴莲云原始 HTTP 推广入口增加醒目连接安全提示',
+    ],
+  },
+  {
+    date: '2026-12-07',
+    version: 'V1.1',
+    changes: [
+      '正式导入首批 12 家机场品牌数据库（边缘节点、速界、快狸、可信云、光年梯、极连云、云界线、大佬云、环球梯、闪电鼠、榴莲云、神行加速）及对应原始推广注册入口',
+      '建立 12 个独立品牌详情页（/brands/[slug]/）与统一推广入口组件 AirportAffiliateCTA（严格保留推广码及榴莲云原始 HTTP 地址）',
+      '建立 12 家品牌套餐价格数据模型（src/data/plans.ts），遵循不编造未核验价格/流量/线路原则，等待官方页面资料核验后陆续填充',
+      '更新排行榜页面为首批 12 家候选名单（按入库序号 01–12 展示，明确标注非实测性能排名）',
+    ],
+  },
+  {
+    date: '2026-12-07',
+    version: 'V1.0',
+    changes: [
+      '完成机速研究所（jichangjiasu.homes）Astro 静态架构、独立品牌视觉系统、Pagefind 全文搜索、Sitemap、RSS 与 JSON-LD 基础设施搭建（开发验收版，启用 noindex）',
+      '发布 2026 选购专题、新手机场指南、客户端教程与网络加速知识库（IPLC/IEPL、协议百科、倍率解析与故障排查）',
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={`数据与内容更新日志 | ${SITE.name}`}
+  description="记录机速研究所 12 家机场品牌入库、套餐价格核验与知识库文章修订历史，坚持无实质数据变化不篡改更新时间。"
+  jsonLd={buildBreadcrumbSchema(breadcrumbs)}
+>
+  <section class="section-compact surface-grid">
+    <div class="container-narrow">
+      <Breadcrumbs items={breadcrumbs} />
+      <div class="eyebrow">DATA GOVERNANCE // CHANGELOG</div>
+      <h1 style="margin-top: 0.75rem;">数据与内容更新日志</h1>
+      <p class="lead" style="margin-top: 0.75rem;">
+        本站严格执行真实更新原则：仅在机场品牌、价格、线路、条款或教程发生实质变更时记录并修改对应页面日期。
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="border-bottom: none;">
+    <div class="container-narrow">
+      {logs.map((entry) => (
+        <article class="card-dossier" style="margin-bottom: 1.5rem;">
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <span class="tag tag-orange">{entry.version}</span>
+            <span class="mono" style="font-weight: 700;">{entry.date}</span>
+          </div>
+          <ul style="margin: 0.75rem 0 0; padding-left: 1.2rem; color: var(--text-secondary);">
+            {entry.changes.map((c) => <li style="margin-bottom: 0.4rem;">{c}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

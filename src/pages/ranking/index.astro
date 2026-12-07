@@ -1,0 +1,258 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Navigation/Breadcrumbs.astro';
+import SectionToc from '@components/Navigation/SectionToc.astro';
+import RankingPodium from '@components/Ranking/RankingPodium.astro';
+import RankingTable from '@components/Ranking/RankingTable.astro';
+import PricingMatrix from '@components/Pricing/PricingMatrix.astro';
+import FAQAccordion from '@components/FAQ/FAQAccordion.astro';
+import { SITE } from '@data/site';
+import { RANKING_METHODOLOGY } from '@data/rankings';
+import { getCandidateAirports } from '@utils/airports';
+import { buildBreadcrumbSchema, buildFAQSchema, buildItemListSchema } from '@utils/seo';
+
+const candidateAirports = getCandidateAirports();
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '2026机场排行榜', url: '/ranking/' },
+];
+
+const tocItems = [
+  { id: 'top-three', label: 'TOP 3 聚焦' },
+  { id: 'full-roster', label: '完整 12 家名单' },
+  { id: 'params-table', label: '套餐与参数表' },
+  { id: 'peak-lab', label: '晚高峰与新机场观察' },
+  { id: 'methodology-risk', label: '排名依据与风险' },
+  { id: 'ranking-changelog', label: '榜单动态' },
+  { id: 'ranking-faq', label: 'FAQ' },
+];
+
+const rankingFaqs = [
+  {
+    question: '当前排行榜 01–12 的顺序是实测速度排名吗？',
+    answer:
+      '不是。当前 01–12 序号严格按照首批 12 家候选品牌的入库登记顺序展示，不代表已经完成客观性能排名或晚高峰实测跑分。所有实测数据均需在统一采样环境下核验后发布，绝不虚构。',
+  },
+  {
+    question: '为什么部分品牌的套餐价格和线路写着「待核验」？',
+    answer:
+      '机速研究所坚持零编造原则：未经核对各品牌官方套餐页前，不自行生成价格、流量或线路类型。您可直接点击任意品牌旁的「查看官方套餐」核对实时定价，也可等待编辑部陆续完成资料核验更新。',
+  },
+  {
+    question: '选购排行榜中的机场最稳妥的下单方式是什么？',
+    answer:
+      '优先选择月付或低门槛方案，在自己常用的宽带运营商（电信/联通/移动）与晚高峰 20:00–23:30 时段实测 1–2 周后再决定是否续费季付或更长周期。',
+  },
+];
+
+const jsonLd = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildItemListSchema(
+    '2026机场排行榜（首批12家候选品牌）',
+    RANKING_METHODOLOGY.statement,
+    candidateAirports.map((a, idx) => ({
+      name: `${a.name} (${a.englishName})`,
+      url: `/brands/${a.slug}/`,
+      position: idx + 1,
+    }))
+  ),
+  buildFAQSchema(rankingFaqs),
+];
+---
+
+<BaseLayout
+  title={`2026机场排行榜：机场品牌排名、套餐价格与线路对比 - ${SITE.name}`}
+  description="机速研究所 2026 机场排行榜：含 TOP 3 候选聚焦、完整 12 家实时筛选名单、套餐参数表、晚高峰观察方法论、机场风险提示、榜单更新日志与 FAQ。"
+  jsonLd={jsonLd}
+>
+  <section class="section-compact surface-grid">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <div class="eyebrow">OCEAN BREEZE // 2026 RANKING SYSTEM</div>
+      <h1 style="margin-top: 0.75rem;">2026机场排行榜与品牌综合对比</h1>
+      <p class="lead" style="margin-top: 0.85rem; max-width: 68ch;">
+        汇集机速研究所首批正式入库的 12 家机场品牌档案与官方推广入口，提供实时筛选、横向参数对照、晚高峰观察方法论与风险识别清单。
+      </p>
+
+      <div class="disclosure-bar" style="margin-top: 1.25rem;">
+        <div>
+          <strong>{RANKING_METHODOLOGY.title}：</strong>{RANKING_METHODOLOGY.statement}
+          <span class="mono" style="margin-left: 0.5rem; color: var(--ocean-primary);">
+            [核验基准 {RANKING_METHODOLOGY.updatedAt}]
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <SectionToc items={tocItems} ariaLabel="排行榜章节目录" />
+
+  <!-- 01 / TOP 3 首批候选聚焦 -->
+  <section id="top-three" class="section-compact" data-reveal>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-index">01 / TOP 3 CANDIDATE SPOTLIGHT</span>
+          <h2>首批入库前三位聚焦（#01–#03）</h2>
+          <p class="section-desc">按初始建档序号展示前三位品牌，点击 Logo 或品牌名进入独立档案页，点击按钮跳转官方套餐页。</p>
+        </div>
+      </div>
+
+      <RankingPodium airports={candidateAirports} />
+    </div>
+  </section>
+
+  <!-- 02 / 完整 12 家候选名单（可实时筛选） -->
+  <section id="full-roster" class="section surface-ocean-mist" data-reveal>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-index">02 / COMPLETE 12-BRAND ROSTER</span>
+          <h2>完整 12 家候选机场详细名单</h2>
+          <p class="section-desc">支持按品牌中英文名、Slug 及核验状态实时检索；序号为首批入库顺序，不代表实测性能排名。</p>
+        </div>
+      </div>
+
+      <RankingTable airports={candidateAirports} showFilters={true} />
+    </div>
+  </section>
+
+  <!-- 03 / 核心参数与套餐表 -->
+  <section id="params-table" class="section" data-reveal>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-index">03 / PARAMETERS & PLANS</span>
+          <h2>12 家品牌套餐与核心参数对照表</h2>
+          <p class="section-desc">统一支持月付、季付、半年付、年付、一次性套餐、流量倍率与来源核验记录。</p>
+        </div>
+        <a href="/pricing/" class="btn btn-outline btn-sm">前往完整价格库 →</a>
+      </div>
+
+      <PricingMatrix primaryOnly={true} />
+    </div>
+  </section>
+
+  <!-- 04 / 晚高峰测速方法论与新机场观察池 -->
+  <section id="peak-lab" class="section surface-sand-warm" data-reveal>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-index">04 / EVENING PEAK & NEW AIRPORT WATCH</span>
+          <h2>晚高峰测速方法论与新机场观察池</h2>
+          <p class="section-desc">公开透明的采样标准：拒绝用白天单次峰值跑分误导用户，也绝不编造未经实测的吞吐数据。</p>
+        </div>
+      </div>
+
+      <div class="grid-editorial-2">
+        <article class="card-dossier">
+          <div>
+            <span class="tag tag-blue">PEAK TELEMETRY FRAMEWORK</span>
+            <h3 style="margin-top: 0.75rem;">晚高峰观察标准（20:00–23:30）</h3>
+            <p style="margin-top: 0.6rem; font-size: 0.9rem; color: var(--text-secondary);">
+              机速研究所规划中的客观性能评测将固定在工作日晚高峰时段，分别记录电信、联通、移动三网环境下的四项指标：
+            </p>
+            <ul style="margin: 0.6rem 0 0; padding-left: 1.2rem; font-size: 0.88rem; color: var(--text-secondary);">
+              <li>节点首包响应延迟（RTT）与连续 10 分钟抖动幅度；</li>
+              <li>晚高峰 TCP/QUIC 丢包率与长连接保持稳定性；</li>
+              <li>香港、日本、新加坡、美国核心地区真实可用性；</li>
+              <li>节点实际扣流倍率与面板标称一致性核查。</li>
+            </ul>
+          </div>
+          <div class="disclosure-bar" style="margin-top: 0.5rem;">
+            <div><strong>当前进度：</strong>首批 12 家品牌已完成建档与官方入口校验，实测数据待统一采样完成后公开录入。</div>
+          </div>
+        </article>
+
+        <article class="card-dossier">
+          <div>
+            <span class="tag tag-orange">NEW AIRPORT OBSERVATION POOL</span>
+            <h3 style="margin-top: 0.75rem;">新机场观察与收录准入原则</h3>
+            <p style="margin-top: 0.6rem; font-size: 0.9rem; color: var(--text-secondary);">
+              对于新上线或运营时间较短的机场品牌，机速研究所统一将其纳入「观察池」，重点追踪以下维度后再决定是否升级至综合推荐榜：
+            </p>
+            <ul style="margin: 0.6rem 0 0; padding-left: 1.2rem; font-size: 0.88rem; color: var(--text-secondary);">
+              <li>连续 30–90 天官网与订阅下发可用性；</li>
+              <li>是否支持低门槛月付而非诱导大额年付；</li>
+              <li>套餐变更、维护公告与工单响应透明度；</li>
+              <li>协议栈是否支持 SS-2022 / Trojan / VLESS-REALITY / Hysteria 2。</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 / 排名依据与机场风险识别 -->
+  <section id="methodology-risk" class="section" data-reveal>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-index">05 / CRITERIA & RISK CONTROL</span>
+          <h2>综合排名依据与机场消费风险识别</h2>
+        </div>
+      </div>
+
+      <div class="grid-editorial-2">
+        <article class="card-dossier" style="border-top: 4px solid var(--ocean-bright);">
+          <h3>后续综合推荐榜五大评估维度</h3>
+          <ol style="margin: 0.65rem 0 0; padding-left: 1.25rem; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.85;">
+            <li><strong>线路透明度</strong>：是否如实标注 IEPL / IPLC / CN2 GIA / BGP 中转架构。</li>
+            <li><strong>定价与倍率诚信</strong>：主力节点是否 1x 计费，无隐藏高倍率陷阱。</li>
+            <li><strong>试错友好度</strong>：是否提供月付、日卡或合理退款窗口。</li>
+            <li><strong>现代协议与客户端兼容</strong>：适配 Clash Verge Rev、Shadowrocket 与 sing-box。</li>
+            <li><strong>长期运营记录</strong>：维护公告透明，无频繁无预警断服记录。</li>
+          </ol>
+        </article>
+
+        <article class="card-dossier" style="border-top: 4px solid var(--coral-soft);">
+          <h3>选购机场必须警惕的 5 个风险信号</h3>
+          <ul style="margin: 0.65rem 0 0; padding-left: 1.25rem; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.85;">
+            <li><strong>极端低价诱导年付</strong>：以远低于带宽成本的价格推销 2–3 年付套餐。</li>
+            <li><strong>虚标超大流量配高倍率</strong>：标称 1TB 但常用香港/日本节点 5x 扣流。</li>
+            <li><strong>拒绝月付仅卖季/年付</strong>：大幅抬高新用户本地宽带试错成本。</li>
+            <li><strong>夸大宣传「永不掉线」</strong>：任何跨境网络都受物理路由与运营商波动影响。</li>
+            <li><strong>缺乏备用容灾思维</strong>：重要远程办公场景建议保持「主 + 备」双订阅。</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 / 榜单动态与更新日志 -->
+  <section id="ranking-changelog" class="section surface-ocean-mist" data-reveal>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-index">06 / RANKING CHANGELOG</span>
+          <h2>榜单动态与变动记录</h2>
+        </div>
+        <a href="/changelog/" class="btn btn-outline btn-sm">完整更新日志 →</a>
+      </div>
+
+      <div class="card-dossier">
+        <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+          <span class="tag tag-orange">2026-12-07 · V2.0</span>
+          <strong>首批 12 家候选品牌正式入库并升级海洋编辑榜单体系</strong>
+        </div>
+        <p style="margin: 0.6rem 0 0; font-size: 0.88rem; color: var(--text-secondary);">
+          完成边缘节点、速界、快狸、可信云、光年梯、极连云、云界线、大佬云、环球梯、闪电鼠、榴莲云、神行加速 12 家品牌建档及官方推广入口核验；新增 TOP 3 聚焦、晚高峰测速方法论与风险识别模块。后续每次套餐价格核验与排名变动均将按真实日期留痕。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 / 排行榜 FAQ -->
+  <section id="ranking-faq" class="section" style="border-bottom: none;" data-reveal>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-index">07 / RANKING FAQ</span>
+          <h2>排行榜常见问题解答</h2>
+        </div>
+      </div>
+      <FAQAccordion items={rankingFaqs} />
+    </div>
+  </section>
+</BaseLayout>

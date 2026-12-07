@@ -1,0 +1,126 @@
+---
+interface QuickScenario {
+  id: string;
+  code: string;
+  badge: string;
+  badgeTone: 'blue' | 'teal' | 'orange' | 'gold';
+  title: string;
+  desc: string;
+  picks: { name: string; href: string }[];
+  guideHref: string;
+  guideLabel: string;
+}
+
+const scenarios: QuickScenario[] = [
+  {
+    id: 'beginner',
+    code: '01',
+    badge: '新手首选',
+    badgeTone: 'teal',
+    title: '新手推荐 · 3 分钟开箱即用',
+    desc: '优先选择支持 Clash Verge Rev / Shadowrocket 一键导入、1x 透明倍率且提供月付试错的专线机场。',
+    picks: [
+      { name: '边缘节点', href: '/brands/bianyuanjiedian/' },
+      { name: '快狸', href: '/brands/kuaili/' },
+    ],
+    guideHref: '/guides/beginner-airport-buying-guide/',
+    guideLabel: '新手核对清单 →',
+  },
+  {
+    id: 'budget',
+    code: '02',
+    badge: '高性价比',
+    badgeTone: 'orange',
+    title: '低预算推荐 · ¥10–20/月区间',
+    desc: '控制月度支出同时兼顾日常网页、流媒体与基础跨境需求，避免超低价年付一次性锁死风险。',
+    picks: [
+      { name: '神行加速', href: '/brands/shenxing/' },
+      { name: '闪电鼠', href: '/brands/shandianshu/' },
+    ],
+    guideHref: '/articles/budget-airport-guide-2026/',
+    guideLabel: '低预算避坑 →',
+  },
+  {
+    id: 'heavy-traffic',
+    code: '03',
+    badge: '多端大流量',
+    badgeTone: 'blue',
+    title: '大流量推荐 · 不限设备主力',
+    desc: '适合 4K 流媒体、远程办公与多台电脑/手机同时在线，重点看节点覆盖与不限设备策略。',
+    picks: [
+      { name: '边缘节点', href: '/brands/bianyuanjiedian/' },
+      { name: '大佬云', href: '/brands/dalaoyun/' },
+    ],
+    guideHref: '/ranking/',
+    guideLabel: '筛选大流量 →',
+  },
+  {
+    id: 'monthly',
+    code: '04',
+    badge: '灵活试错',
+    badgeTone: 'teal',
+    title: '月付推荐 · 晚高峰先实测',
+    desc: '不同城市宽带（电信/联通/移动）路由差异大，首单先买 1 个月观察 20:00–23:30 连通率最稳妥。',
+    picks: [
+      { name: '极连云', href: '/brands/jilianyun/' },
+      { name: '速界', href: '/brands/sujie/' },
+    ],
+    guideHref: '/pricing/',
+    guideLabel: '月付价格表 →',
+  },
+  {
+    id: 'yearly',
+    code: '05',
+    badge: '轻量备用',
+    badgeTone: 'gold',
+    title: '年付 / 不限时 · 轻度与容灾',
+    desc: '每月仅查资料或作为第二条应急线路备用，优先选择轻量年付或「不限时按量一次性包」。',
+    picks: [
+      { name: '边缘节点', href: '/brands/bianyuanjiedian/' },
+      { name: '光年梯', href: '/brands/guangnianti/' },
+    ],
+    guideHref: '/guides/monthly-vs-yearly-airport-plans/',
+    guideLabel: '周期对比 →',
+  },
+  {
+    id: 'ai-streaming',
+    code: '06',
+    badge: 'AI / 4K 解锁',
+    badgeTone: 'orange',
+    title: 'AI 与流媒体推荐 · 低抖动专线',
+    desc: '高频使用 ChatGPT / Claude / Gemini 或 Netflix / Disney+，优先 IEPL/IPLC 专线与干净落地节点。',
+    picks: [
+      { name: '可信云', href: '/brands/kexinyun/' },
+      { name: '云界线', href: '/brands/yunjiexian/' },
+    ],
+    guideHref: '/articles/stable-airport-selection-2026/',
+    guideLabel: '稳定专线指南 →',
+  },
+];
+---
+
+<div class="quick-picks-grid">
+  {scenarios.map((s) => (
+    <article class="quick-pick-card">
+      <div>
+        <div class="quick-pick-head">
+          <span class="quick-pick-icon">{s.code}</span>
+          <span class={`tag tag-${s.badgeTone}`}>{s.badge}</span>
+        </div>
+        <h3 class="quick-pick-title">{s.title}</h3>
+        <p class="quick-pick-desc">{s.desc}</p>
+      </div>
+
+      <div class="quick-pick-footer">
+        <div class="quick-pick-brands">
+          {s.picks.map((p) => (
+            <a href={p.href} class="tag tag-blue">{p.name}</a>
+          ))}
+        </div>
+        <a href={s.guideHref} class="mono" style="font-size: 0.74rem; font-weight: 700; color: var(--coast-cerulean); white-space: nowrap;">
+          {s.guideLabel}
+        </a>
+      </div>
+    </article>
+  ))}
+</div>

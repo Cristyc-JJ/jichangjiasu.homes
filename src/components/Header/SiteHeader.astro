@@ -1,0 +1,79 @@
+---
+import BrandLogo from '@components/Header/BrandLogo.astro';
+import PrimaryNav from '@components/Navigation/PrimaryNav.astro';
+import { PRIMARY_NAV } from '@data/site';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <BrandLogo theme="light" size={36} />
+    <PrimaryNav currentPath={currentPath} />
+
+    <div class="header-actions">
+      <a href="/search/" class="search-trigger" aria-label="全站搜索">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20L16.2 16.2" />
+        </svg>
+        <span>搜索</span>
+        <span class="kbd-hint">/</span>
+      </a>
+
+      <a href="/ranking/" class="btn btn-primary btn-sm header-cta-desktop">2026 排行榜</a>
+
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        id="mobileMenuToggle"
+        aria-label="打开导航菜单"
+        aria-expanded="false"
+        aria-controls="mobileNavDrawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M3 6H21M3 12H21M3 18H21" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="mobileNavDrawer" class="mobile-drawer" aria-hidden="true">
+  <div class="mobile-drawer-nav">
+    {PRIMARY_NAV.map((item) => (
+      <a href={item.href} class="mobile-drawer-link">
+        <span>{item.label}</span>
+        <span class="mono" style="font-size: 0.72rem; color: var(--color-signal-orange);">→</span>
+      </a>
+    ))}
+    <a href="/search/" class="mobile-drawer-link">
+      <span>全站全文搜索</span>
+      <span class="mono" style="font-size: 0.72rem; color: var(--color-electric-blue);">SEARCH</span>
+    </a>
+  </div>
+</div>
+
+<script>
+  const btn = document.getElementById('mobileMenuToggle');
+  const drawer = document.getElementById('mobileNavDrawer');
+  if (btn && drawer) {
+    btn.addEventListener('click', () => {
+      const open = drawer.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', String(open));
+      drawer.setAttribute('aria-hidden', String(!open));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+        drawer.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+        drawer.setAttribute('aria-hidden', 'true');
+      }
+    });
+  }
+</script>

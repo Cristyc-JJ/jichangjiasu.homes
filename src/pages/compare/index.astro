@@ -1,0 +1,267 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Navigation/Breadcrumbs.astro';
+import AirportLogo from '@components/Airport/AirportLogo.astro';
+import AirportAffiliateCTA from '@components/Airport/AirportAffiliateCTA.astro';
+import { SITE } from '@data/site';
+import { formatPrice, getCandidateAirports } from '@utils/airports';
+import { buildBreadcrumbSchema, buildItemListSchema } from '@utils/seo';
+
+const airports = getCandidateAirports();
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '机场品牌对比', url: '/compare/' },
+];
+
+const jsonLd = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildItemListSchema(
+    '2026机场品牌横向参数对比（12家）',
+    '基于公开资料汇总的 12 家机场品牌线路架构、协议支持、节点规模、设备限制与起步月付价格横向对照。',
+    airports.map((a, idx) => ({
+      name: `${a.name} (${a.englishName})`,
+      url: `/brands/${a.slug}/`,
+      position: idx + 1,
+    }))
+  ),
+];
+---
+
+<BaseLayout
+  title={`2026机场品牌对比：线路、协议、节点与套餐价格横向对照 - ${SITE.name}`}
+  description="机速研究所 2026 机场品牌横向对比页：支持自由挑选 2–3 家品牌并排比对线路类型、代理协议、节点规模、设备限制、月付原价、优惠码与适用场景。"
+  jsonLd={jsonLd}
+>
+  <section class="section-compact surface-grid">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <div class="eyebrow">BRAND COMPARISON // SIDE-BY-SIDE MATRIX</div>
+      <h1 style="margin-top: 0.75rem;">机场品牌横向对比：线路、协议与价格参数对照</h1>
+      <p class="lead" style="margin-top: 0.85rem; max-width: 68ch;">
+        将 12 家入库机场的核心技术与定价字段放在同一维度并排对比。建议先挑选 2 家候选品牌核对线路与流量倍率，再通过月付方案验证本地网络表现。
+      </p>
+    </div>
+  </section>
+
+  <!-- 交互式双品牌并排对比器 -->
+  <section class="section-compact" data-reveal>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-index">01 / INTERACTIVE COMPARATOR</span>
+          <h2>双品牌并排对比器</h2>
+          <p class="section-desc">任选两家入库品牌，实时对比线路架构、协议、节点数、设备限制、月付原价与优惠码。</p>
+        </div>
+      </div>
+
+      <div class="filter-toolbar" style="grid-template-columns: 1fr 1fr;" role="region" aria-label="选择对比品牌">
+        <div class="filter-field">
+          <label for="compareBrandA" class="filter-label">品牌 A</label>
+          <select id="compareBrandA" class="filter-select">
+            {airports.map((a, idx) => (
+              <option value={a.slug} selected={idx === 0}>
+                #{String(a.order).padStart(2, '0')} {a.name} ({a.englishName})
+              </option>
+            ))}
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="compareBrandB" class="filter-label">品牌 B</label>
+          <select id="compareBrandB" class="filter-select">
+            {airports.map((a, idx) => (
+              <option value={a.slug} selected={idx === 1}>
+                #{String(a.order).padStart(2, '0')} {a.name} ({a.englishName})
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-editorial-2" id="compareCardsWrap">
+        {airports.slice(0, 2).map((brand, slotIdx) => (
+          <article class="card-dossier" data-compare-slot={slotIdx === 0 ? 'a' : 'b'}>
+            <div>
+              <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.9rem;">
+                <AirportLogo src={brand.logo} name={brand.name} slug={brand.slug} size={46} />
+                <div>
+                  <h3 style="margin: 0; font-size: 1.2rem;">
+                    <a href={`/brands/${brand.slug}/`} data-field="name">{brand.name}</a>
+                  </h3>
+                  <div class="mono" style="font-size: 0.74rem; color: var(--text-muted);" data-field="en">
+                    {brand.englishName}
+                  </div>
+                </div>
+              </div>
+
+              <dl class="rank-meta-grid" style="gap: 0.75rem 1rem;">
+                <div class="rank-meta-item">
+                  <dt>线路架构</dt>
+                  <dd data-field="route">{brand.routeSummary}</dd>
+                </div>
+                <div class="rank-meta-item">
+                  <dt>节点规模</dt>
+                  <dd data-field="nodes">{brand.nodeCountText}</dd>
+                </div>
+                <div class="rank-meta-item">
+                  <dt>支持协议</dt>
+                  <dd data-field="protocols">{brand.protocols.join(' / ')}</dd>
+                </div>
+                <div class="rank-meta-item">
+                  <dt>设备与倍率</dt>
+                  <dd data-field="device">
+                    {brand.deviceLimit ?? '多设备'} · 倍率 {brand.multiplier ?? '1x'}
+                  </dd>
+                </div>
+                <div class="rank-meta-item">
+                  <dt>月付起步</dt>
+                  <dd data-field="price">
+                    {formatPrice(brand.entryMonthlyOriginal, '/月')}
+                    {brand.entryMonthlyDiscounted ? `（折后 ${formatPrice(brand.entryMonthlyDiscounted)}）` : ''}
+                  </dd>
+                </div>
+                <div class="rank-meta-item">
+                  <dt>参考优惠码</dt>
+                  <dd data-field="coupon">{brand.couponCode || '—'}</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div style="padding-top: 0.9rem; border-top: 1px solid var(--border-subtle); display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <a href={`/brands/${brand.slug}/`} class="btn btn-outline btn-sm" data-field="brandUrl">品牌档案</a>
+              <a href={`/reviews/${brand.reviewSlug}/`} class="btn btn-dark btn-sm" data-field="reviewUrl">深度评测</a>
+              <AirportAffiliateCTA slug={brand.slug} label="查看官方套餐" variant="primary" size="sm" hideHttpWarning={true} />
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 家机场全维度横向对比总表 -->
+  <section class="section surface-ocean-mist" style="border-bottom: none;" data-reveal>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-index">02 / FULL 12-BRAND MATRIX</span>
+          <h2>12 家机场核心参数横向总表</h2>
+          <p class="section-desc">汇总全部入库品牌的线路、协议、节点、倍率、月付起步价与优惠码，方便一屏比对。</p>
+        </div>
+        <a href="/pricing/" class="btn btn-outline btn-sm">查看多周期套餐表 →</a>
+      </div>
+
+      <div class="table-scroll">
+        <table class="telemetry-table">
+          <thead>
+            <tr>
+              <th>序号</th>
+              <th>品牌</th>
+              <th>线路架构</th>
+              <th>支持协议</th>
+              <th>节点规模</th>
+              <th>设备限制</th>
+              <th>倍率</th>
+              <th>月付起步</th>
+              <th>优惠码</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            {airports.map((item) => (
+              <tr>
+                <td class="mono"><strong>#{String(item.order).padStart(2, '0')}</strong></td>
+                <td>
+                  <div style="display: flex; align-items: center; gap: 0.55rem; min-width: 120px;">
+                    <AirportLogo src={item.logo} name={item.name} slug={item.slug} size={30} />
+                    <a href={`/brands/${item.slug}/`} style="font-weight: 750; color: var(--coast-navy);">
+                      {item.name}
+                    </a>
+                  </div>
+                </td>
+                <td><span class="tag tag-blue">{item.routeSummary}</span></td>
+                <td style="font-size: 0.78rem;">{item.protocols.join(' / ')}</td>
+                <td class="mono" style="white-space: nowrap;">{item.nodeCountText}</td>
+                <td style="white-space: nowrap;">{item.deviceLimit ?? '多设备'}</td>
+                <td class="mono">{item.multiplier ?? '1x'}</td>
+                <td class="mono" style="white-space: nowrap;">
+                  <strong>{formatPrice(item.entryMonthlyOriginal)}</strong>
+                  {item.entryMonthlyDiscounted && (
+                    <span style="display: block; font-size: 0.72rem; color: var(--coast-coral-hover);">
+                      折后 {formatPrice(item.entryMonthlyDiscounted)}
+                    </span>
+                  )}
+                </td>
+                <td>{item.couponCode ? <span class="coupon-pill">{item.couponCode}</span> : '—'}</td>
+                <td>
+                  <div style="display: flex; gap: 0.4rem;">
+                    <a href={`/brands/${item.slug}/`} class="btn btn-outline btn-sm">档案</a>
+                    <a href={`/reviews/${item.reviewSlug}/`} class="btn btn-dark btn-sm">评测</a>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script
+    is:inline
+    define:vars={{
+      compareData: airports.map((a) => ({
+        slug: a.slug,
+        name: a.name,
+        englishName: a.englishName,
+        logo: a.logo,
+        routeSummary: a.routeSummary,
+        nodeCountText: a.nodeCountText,
+        protocols: a.protocols.join(' / '),
+        device: `${a.deviceLimit ?? '多设备'} · 倍率 ${a.multiplier ?? '1x'}`,
+        price: `¥${a.entryMonthlyOriginal}/月${a.entryMonthlyDiscounted ? `（折后 ¥${a.entryMonthlyDiscounted}）` : ''}`,
+        coupon: a.couponCode || '—',
+        brandUrl: `/brands/${a.slug}/`,
+        reviewUrl: `/reviews/${a.reviewSlug}/`,
+        affiliateUrl: a.affiliateUrl,
+      })),
+    }}
+  >
+    const selA = document.getElementById('compareBrandA');
+    const selB = document.getElementById('compareBrandB');
+
+    function updateSlot(slotKey, slug) {
+      const item = compareData.find((x) => x.slug === slug);
+      const card = document.querySelector(`[data-compare-slot="${slotKey}"]`);
+      if (!item || !card) return;
+      const img = card.querySelector('img');
+      if (img) {
+        img.src = item.logo;
+        img.alt = `${item.name} Logo`;
+      }
+      const set = (field, text) => {
+        const el = card.querySelector(`[data-field="${field}"]`);
+        if (el) el.textContent = text;
+      };
+      set('name', item.name);
+      set('en', item.englishName);
+      set('route', item.routeSummary);
+      set('nodes', item.nodeCountText);
+      set('protocols', item.protocols);
+      set('device', item.device);
+      set('price', item.price);
+      set('coupon', item.coupon);
+
+      const brandLink = card.querySelector('[data-field="name"]');
+      if (brandLink) brandLink.href = item.brandUrl;
+      const bBtn = card.querySelector('[data-field="brandUrl"]');
+      if (bBtn) bBtn.href = item.brandUrl;
+      const rBtn = card.querySelector('[data-field="reviewUrl"]');
+      if (rBtn) rBtn.href = item.reviewUrl;
+      const cta = card.querySelector('a[target="_blank"]');
+      if (cta) cta.href = item.affiliateUrl;
+    }
+
+    if (selA) selA.addEventListener('change', (e) => updateSlot('a', e.target.value));
+    if (selB) selB.addEventListener('change', (e) => updateSlot('b', e.target.value));
+  </script>
+</BaseLayout>

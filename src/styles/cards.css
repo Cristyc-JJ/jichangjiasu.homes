@@ -1,0 +1,234 @@
+/* ==========================================================================
+   Editorial Cards — Asymmetric, Non-Uniform Information Modules
+   ========================================================================== */
+
+/* Hero Asymmetric Shell */
+.hero-band {
+  padding: var(--space-12) 0 var(--space-10);
+  border-bottom: 2px solid var(--color-graphite);
+}
+
+.hero-quick-links {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border-strong);
+}
+
+.hero-quick-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.35rem;
+  padding: var(--space-4);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--color-graphite);
+}
+
+.hero-quick-card:hover {
+  border-top-color: var(--color-signal-orange);
+  background: var(--bg-paper);
+}
+
+.hero-quick-idx {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-signal-orange);
+  font-weight: 700;
+}
+
+.hero-quick-title {
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+.hero-quick-sub {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+/* Featured Top Pick Card (Large Asymmetric) */
+.card-featured-pick {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--space-6);
+  background: var(--color-graphite);
+  color: var(--text-inverse);
+  border: 1px solid var(--color-graphite);
+  position: relative;
+}
+
+.card-featured-pick .rank-badge-xl {
+  font-family: var(--font-mono);
+  font-size: 3.4rem;
+  font-weight: 800;
+  line-height: 0.9;
+  color: var(--color-signal-orange);
+}
+
+/* Vertical Brand Dossier Card */
+.card-dossier {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  transition: border-color var(--ease-fast), transform var(--ease-fast);
+}
+
+.card-dossier:hover {
+  border-color: var(--color-graphite);
+  transform: translateY(-2px);
+}
+
+/* Horizontal Telemetry Data Strip */
+.card-strip {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-4) var(--space-5);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--color-electric-blue);
+}
+
+.card-strip:hover {
+  border-color: var(--color-graphite);
+  border-left-color: var(--color-signal-orange);
+}
+
+/* Text-Focused Topic Editorial Card */
+.card-editorial-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5) 0;
+  border-top: 1px solid var(--border-strong);
+}
+
+.card-editorial-text:hover .card-editorial-title {
+  color: var(--color-signal-orange);
+}
+
+.card-editorial-title {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* Sidebar Info Module */
+.sidebar-module {
+  padding: var(--space-5);
+  background: var(--bg-card);
+  border: 1px solid var(--color-graphite);
+}
+
+.sidebar-module-title {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-signal-orange);
+  margin-bottom: var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Pricing Tier Card */
+.pricing-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--space-5);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.pricing-card.is-recommended {
+  border: 2px solid var(--color-signal-orange);
+}
+
+/* FAQ Accordion */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 2px solid var(--color-graphite);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border-strong);
+  background: var(--bg-card);
+}
+
+.faq-item summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-5);
+  font-weight: 700;
+  font-size: var(--text-base);
+  cursor: pointer;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: '+';
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  color: var(--color-signal-orange);
+  flex-shrink: 0;
+}
+
+.faq-item[open] summary::after {
+  content: '−';
+}
+
+.faq-answer {
+  padding: 0 var(--space-5) var(--space-5);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.8;
+}
+
+/* Brand Emblem Box */
+.brand-emblem {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-page);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+/* Coupon Box */
+.coupon-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.65rem;
+  border: 1px dashed var(--color-signal-orange);
+  background: var(--color-signal-orange-soft);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-signal-orange);
+}

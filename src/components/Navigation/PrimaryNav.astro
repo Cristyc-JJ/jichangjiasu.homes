@@ -1,0 +1,106 @@
+---
+import { PRIMARY_NAV } from '@data/site';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+function isActive(href: string, path: string): boolean {
+  if (href === '/') return path === '/';
+  return path.startsWith(href);
+}
+---
+
+<nav class="primary-nav" aria-label="主导航">
+  {PRIMARY_NAV.map((item) => {
+    const hasChildren = Boolean(item.children && item.children.length > 0);
+    const active = isActive(item.href, currentPath);
+
+    return hasChildren ? (
+      <div class="nav-item-wrap" data-nav-dropdown>
+        <div class="nav-trigger-group">
+          <a
+            href={item.href}
+            class:list={['nav-link', { 'is-active': active }]}
+            title={item.description}
+          >
+            {item.label}
+          </a>
+          <button
+            type="button"
+            class="nav-caret-btn"
+            aria-label={`展开${item.label}子菜单`}
+            aria-expanded="false"
+            aria-haspopup="true"
+            data-dropdown-toggle
+          >
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M2.5 4.5L6 8L9.5 4.5" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="nav-dropdown" role="menu" aria-label={`${item.label}子菜单`}>
+          {item.children!.map((child) => (
+            <a href={child.href} class="nav-dropdown-link" role="menuitem">
+              <span class="nav-dropdown-title">{child.label}</span>
+              {child.desc && <span class="nav-dropdown-desc">{child.desc}</span>}
+            </a>
+          ))}
+        </div>
+      </div>
+    ) : (
+      <a
+        href={item.href}
+        class:list={['nav-link', { 'is-active': active }]}
+        title={item.description}
+      >
+        {item.label}
+      </a>
+    );
+  })}
+</nav>
+
+<script>
+  const dropdownWraps = Array.from(document.querySelectorAll<HTMLElement>('[data-nav-dropdown]'));
+
+  function closeAll(except?: HTMLElement) {
+    dropdownWraps.forEach((wrap) => {
+      if (wrap === except) return;
+      wrap.classList.remove('is-open');
+      const btn = wrap.querySelector<HTMLButtonElement>('[data-dropdown-toggle]');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  dropdownWraps.forEach((wrap) => {
+    const btn = wrap.querySelector<HTMLButtonElement>('[data-dropdown-toggle]');
+    if (!btn) return;
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !wrap.classList.contains('is-open');
+      closeAll(wrap);
+      wrap.classList.toggle('is-open', willOpen);
+      btn.setAttribute('aria-expanded', String(willOpen));
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement | null;
+    if (!target || !target.closest('[data-nav-dropdown]')) {
+      closeAll();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeAll();
+      if (document.activeElement instanceof HTMLElement && document.activeElement.closest('[data-nav-dropdown]')) {
+        document.activeElement.blur();
+      }
+    }
+  });
+</script>

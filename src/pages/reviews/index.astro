@@ -1,0 +1,75 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Navigation/Breadcrumbs.astro';
+import AirportLogo from '@components/Airport/AirportLogo.astro';
+import AirportPriceSummary from '@components/Airport/AirportPriceSummary.astro';
+import AirportAffiliateCTA from '@components/Airport/AirportAffiliateCTA.astro';
+import { SITE } from '@data/site';
+import { getCandidateAirports } from '@utils/airports';
+import { buildBreadcrumbSchema } from '@utils/seo';
+
+const airports = getCandidateAirports();
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '机场深度评测', url: '/reviews/' },
+];
+---
+
+<BaseLayout
+  title={`机场深度评测：品牌套餐、线路与使用特点分析 - ${SITE.name}`}
+  description="机速研究所 2026 年 12 家机场品牌独立深度评测合集：所有价格、优惠码与线路参数与全站统一数据库实时同步。"
+  jsonLd={buildBreadcrumbSchema(breadcrumbs)}
+>
+  <section class="section-compact surface-grid">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <div class="eyebrow">EDITORIAL REVIEWS // 12 BRANDS</div>
+      <h1 style="margin-top: 0.75rem;">机场品牌深度评测</h1>
+      <p class="lead" style="margin-top: 0.85rem; max-width: 66ch;">
+        全部 12 篇深度评测直接读取全站统一品牌与套餐数据库，完整呈现月付/年付/一次性方案、原价与优惠价对比、线路协议、适用场景及多来源差异说明。
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="border-bottom: none;" data-reveal>
+    <div class="container">
+      <div class="grid-editorial-3">
+        {airports.map((brand) => (
+          <article class="card-dossier">
+            <div>
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem;">
+                <span class="tag tag-blue">#{String(brand.order).padStart(2, '0')} · 深度评测</span>
+                <span class="mono" style="font-size: 0.72rem; color: var(--text-muted);">{brand.collectedAt}</span>
+              </div>
+
+              <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <AirportLogo src={brand.logo} name={brand.name} slug={brand.slug} size={44} />
+                <div>
+                  <h2 style="font-size: 1.15rem;">
+                    <a href={`/reviews/${brand.reviewSlug}/`}>{brand.name} 2026 深度评测</a>
+                  </h2>
+                  <div class="mono" style="font-size: 0.72rem; color: var(--text-muted);">
+                    {brand.routeSummary} · {brand.nodeCountText}
+                  </div>
+                </div>
+              </div>
+
+              <p style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-secondary);">
+                {brand.tagline}
+              </p>
+            </div>
+
+            <div style="padding-top: 0.8rem; border-top: 1px solid var(--border-subtle);">
+              <AirportPriceSummary airport={brand} />
+              <div style="display: flex; gap: 0.5rem; margin-top: 0.85rem;">
+                <a href={`/reviews/${brand.reviewSlug}/`} class="btn btn-dark btn-sm" style="flex: 1;">阅读深度评测</a>
+                <AirportAffiliateCTA slug={brand.slug} label="查看官方套餐" variant="outline" size="sm" />
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

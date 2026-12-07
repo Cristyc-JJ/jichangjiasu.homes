@@ -1,0 +1,76 @@
+---
+import BrandLogo from '@components/Header/BrandLogo.astro';
+import { SITE } from '@data/site';
+---
+
+<footer class="site-footer">
+  <!-- Soft Ocean Wave Crest Transition -->
+  <div class="footer-wave-top" aria-hidden="true">
+    <svg viewBox="0 0 1440 46" preserveAspectRatio="none" fill="none">
+      <path
+        d="M0 0H1440V18C1220 44 960 4 720 22C480 40 220 10 0 30V0Z"
+        fill="#f5f8fa"
+      />
+    </svg>
+  </div>
+
+  <div class="container">
+    <div class="footer-grid">
+      <!-- 第一栏：品牌介绍与独立性声明 -->
+      <div>
+        <BrandLogo theme="dark" size={40} />
+        <p style="margin-top: 1rem; color: var(--text-inverse-muted); font-size: 0.86rem; max-width: 44ch; line-height: 1.68;">
+          {SITE.description}
+        </p>
+        <p style="margin-top: 0.7rem; color: rgba(220, 238, 248, 0.72); font-size: 0.76rem; max-width: 46ch; line-height: 1.6;">
+          内容独立性声明：本站严格区分编辑推荐、公开套餐资料、品牌官方说明与商业推广入口。不同品牌的实际套餐、线路与退款规则以各品牌官网为准。
+        </p>
+        <p class="mono" style="font-size: 0.72rem; color: var(--coast-sky); margin-top: 0.75rem;">
+          DATA REVISION: {SITE.lastUpdated} · DOMAIN: JICHANGJIASU.HOMES
+        </p>
+      </div>
+
+      <!-- 第二栏：核心导航 -->
+      <div>
+        <div class="footer-col-title">01 / 核心导航</div>
+        <ul class="footer-links">
+          <li><a href="/recommend/">2026机场推荐</a></li>
+          <li><a href="/ranking/">2026机场排行榜</a></li>
+          <li><a href="/brands/">机场品牌大全</a></li>
+          <li><a href="/pricing/">机场套餐价格</a></li>
+          <li><a href="/compare/">机场品牌横向对比</a></li>
+          <li><a href="/reviews/">机场深度评测</a></li>
+          <li><a href="/guides/beginner-airport-buying-guide/">机场选购指南</a></li>
+        </ul>
+      </div>
+
+      <!-- 第三栏：知识与帮助 -->
+      <div>
+        <div class="footer-col-title">02 / 知识与帮助</div>
+        <ul class="footer-links">
+          <li><a href="/knowledge/iplc-vs-iepl-explained/">网络线路百科（IPLC / IEPL）</a></li>
+          <li><a href="/knowledge/proxy-protocols-comparison-2026/">代理协议百科</a></li>
+          <li><a href="/tutorials/clash-verge-rev-guide/">Clash Verge Rev 教程</a></li>
+          <li><a href="/tutorials/sing-box-client-guide/">Mihomo / sing-box 教程</a></li>
+          <li><a href="/tutorials/shadowrocket-ios-guide/">Shadowrocket 教程</a></li>
+          <li><a href="/knowledge/evening-peak-troubleshooting/">故障排查</a></li>
+          <li><a href="/faq/">常见问题 FAQ</a></li>
+          <li><a href="/about/">联系我们</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>© 2026 {SITE.name} ({SITE.englishName}). 保留所有权利。</div>
+      <div class="footer-legal-links">
+        <a href="/about/">关于我们</a>
+        <a href="/privacy/">隐私政策</a>
+        <a href="/disclaimer/">免责声明</a>
+        <a href="/disclosure/">商业推广披露</a>
+        <a href="/changelog/">内容更新日志</a>
+        <a href="/sitemap-index.xml">Sitemap</a>
+        <a href="/rss.xml">RSS 订阅</a>
+      </div>
+    </div>
+  </div>
+</footer>

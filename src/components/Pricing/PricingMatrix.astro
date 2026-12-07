@@ -1,0 +1,28 @@
+---
+import AirportPriceTable from '@components/Airport/AirportPriceTable.astro';
+import { PLANS, type AirportPlan } from '@data/plans';
+
+interface Props {
+  plans?: AirportPlan[];
+  showBrandColumn?: boolean;
+  primaryOnly?: boolean;
+  limit?: number;
+  showTabs?: boolean;
+}
+
+const {
+  plans = PLANS,
+  showBrandColumn = true,
+  primaryOnly = false,
+  limit,
+  showTabs = false,
+} = Astro.props;
+---
+
+<AirportPriceTable
+  plans={plans}
+  showBrandColumn={showBrandColumn}
+  primaryOnly={primaryOnly}
+  limit={limit}
+  showTabs={showTabs}
+/>

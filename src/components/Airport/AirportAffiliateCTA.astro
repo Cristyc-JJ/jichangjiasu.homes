@@ -1,0 +1,89 @@
+---
+import { AIRPORTS } from '@data/airports';
+
+interface Props {
+  slug: string;
+  label?: '查看官方套餐' | '前往机场官网' | '注册体验';
+  variant?: 'primary' | 'dark' | 'outline' | 'outline-inverse';
+  size?: 'md' | 'sm';
+  showDisclosure?: boolean;
+  fullWidth?: boolean;
+  hideHttpWarning?: boolean;
+}
+
+const {
+  slug,
+  label = '查看官方套餐',
+  variant = 'primary',
+  size = 'md',
+  showDisclosure = false,
+  fullWidth = false,
+  hideHttpWarning = false,
+} = Astro.props;
+
+const brand = AIRPORTS.find((a) => a.slug === slug);
+if (!brand) {
+  throw new Error(`AirportAffiliateCTA: unknown airport slug "${slug}"`);
+}
+
+const variantClass = `btn-${variant}`;
+const sizeClass = size === 'sm' ? 'btn-sm' : '';
+---
+
+<div class="affiliate-cta-wrap" style={fullWidth ? 'width: 100%;' : undefined}>
+  <a
+    href={brand.affiliateUrl}
+    target="_blank"
+    rel="nofollow sponsored noopener noreferrer"
+    class:list={['btn', variantClass, sizeClass]}
+    style={fullWidth ? 'width: 100%;' : undefined}
+    aria-label={`${brand.name} - ${label}（外部商业推广链接）`}
+  >
+    <span>{label}</span>
+    <span aria-hidden="true">↗</span>
+  </a>
+
+  {brand.isHttpEntry && !hideHttpWarning && (
+    <p class="affiliate-http-warning">
+      安全提示：{brand.name}官方推广入口为 HTTP 明文地址，访问与注册时请注意连接安全，切勿复用常用重要密码。
+    </p>
+  )}
+
+  {showDisclosure && (
+    <p class="affiliate-cta-note">
+      商业推广披露：以上为{brand.name}外部推广注册入口（套餐以官方结算为准，详见<a href="/disclosure/">推广披露</a>）。
+    </p>
+  )}
+</div>
+
+<style>
+  .affiliate-cta-wrap {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .affiliate-http-warning {
+    margin: 0;
+    padding: 0.35rem 0.65rem;
+    border-radius: 12px;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.32);
+    font-size: 0.72rem;
+    line-height: 1.5;
+    color: #92400e;
+  }
+
+  .affiliate-cta-note {
+    margin: 0;
+    font-size: 0.74rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+
+  .affiliate-cta-note a {
+    color: var(--ocean-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+</style>

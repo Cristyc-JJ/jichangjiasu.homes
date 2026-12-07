@@ -1,0 +1,198 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import HomeHero from '@components/Hero/HomeHero.astro';
+import QuickPicks from '@components/Recommend/QuickPicks.astro';
+import RankingPodium from '@components/Ranking/RankingPodium.astro';
+import RankingTable from '@components/Ranking/RankingTable.astro';
+import AirportCard from '@components/Airport/AirportCard.astro';
+import PricingMatrix from '@components/Pricing/PricingMatrix.astro';
+import AirportLogo from '@components/Airport/AirportLogo.astro';
+import AirportPriceSummary from '@components/Airport/AirportPriceSummary.astro';
+import FAQAccordion from '@components/FAQ/FAQAccordion.astro';
+import { SITE } from '@data/site';
+import { RANKING_METHODOLOGY } from '@data/rankings';
+import { getCandidateAirports } from '@utils/airports';
+import { buildFAQSchema, buildItemListSchema } from '@utils/seo';
+
+const candidateAirports = getCandidateAirports();
+
+const homeFaqs = [
+  {
+    question: '2026年选机场推荐先看哪三个指标？',
+    answer:
+      '优先核对三项客观结构信息：1) 跨境线路架构（稳定主力优先 IEPL/IPLC 专线，预算优先选 BGP 中转）；2) 主力节点流量倍率（优先 1x 透明倍率）；3) 是否支持月付或低价体验包先验证本地宽带晚高峰连通表现。',
+  },
+  {
+    question: '机速研究所当前 12 家机场的展示顺序代表性能排名吗？',
+    answer:
+      '不代表。当前 01–12 序号为首批正式入库候选品牌的初始展示顺序，并非经过实测的性能排名。未核验到官方真实套餐与线路参数前，本站绝不自行编造价格、流量或测速跑分。',
+  },
+  {
+    question: '新手买机场建议选月付还是年付？',
+    answer:
+      '强烈建议首单选月付或低门槛体验方案。不同城市与运营商（电信/联通/移动）对同一机场的路由表现差异显著，先观察 1 个完整月付周期再考虑季付或半年付，能最大程度控制试错风险。',
+  },
+  {
+    question: '2026 年电脑和手机应该用什么机场客户端？',
+    answer:
+      'Windows / macOS / Linux 桌面端推荐使用基于 Mihomo 内核的 Clash Verge Rev；iOS / iPadOS 推荐 Shadowrocket 或 Stash；Android 推荐 Clash Meta for Android 或 sing-box，均完整支持 SS-2022、Trojan、VLESS-REALITY 与 Hysteria 2。',
+  },
+];
+
+const jsonLd = [
+  buildItemListSchema(
+    '2026机场首批候选品牌（12家）',
+    RANKING_METHODOLOGY.statement,
+    candidateAirports.map((a, idx) => ({
+      name: `${a.name} (${a.englishName})`,
+      url: `/brands/${a.slug}/`,
+      position: idx + 1,
+    }))
+  ),
+  buildFAQSchema(homeFaqs),
+];
+---
+
+<BaseLayout
+  title={`2026机场推荐与排行榜：机场评测、套餐价格与选购指南 - ${SITE.name}`}
+  description="机速研究所整理2026机场推荐、机场排行榜、品牌深度评测、套餐价格、网络线路与客户端教程，帮助用户比较不同机场的服务特点、套餐方案和使用条件。"
+  jsonLd={jsonLd}
+>
+  <!-- 02. Hero 首屏（海岸线摄影背景 + 搜索 + 快捷入口） -->
+  <HomeHero />
+
+  <!-- 03. 30秒快速选择（按需求直接匹配机场） -->
+  <section id="quick-picks" class="section" data-reveal>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-index">01 / 30-SECOND QUICK PICK</span>
+          <h2>30 秒快速选择：按真实场景选机场</h2>
+          <p class="section-desc">
+            不知道怎么选？先看自己的核心用途与预算周期，直接定位最匹配的首批入库品牌与选购指南。
+          </p>
+        </div>
+        <a href="/recommend/" class="btn btn-outline btn-sm">查看完整选型指南 →</a>
+      </div>
+
+      <QuickPicks />
+    </div>
+  </section>
+
+  <!-- 04. 2026机场排行榜（Top 3 统一横向卡片 + 清晰榜单列表） -->
+  <section class="section surface-ocean-mist" data-reveal>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-index">02 / 2026 AIRPORT RANKING</span>
+          <h2>2026 机场排行榜（Top 3 聚焦 & 榜单概览）</h2>
+          <p class="section-desc">{RANKING_METHODOLOGY.statement}</p>
+        </div>
+        <a href="/ranking/" class="btn btn-primary btn-sm">进入完整 12 家筛选榜 →</a>
+      </div>
+
+      <RankingPodium airports={candidateAirports} />
+
+      <div style="margin-top: 1.75rem;">
+        <RankingTable airports={candidateAirports.slice(0, 6)} showFilters={false} />
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. 完整 12 家机场列表（统一 AirportCard 系统） -->
+  <section class="section" data-reveal>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-index">03 / ALL 12 VERIFIED BRANDS</span>
+          <h2>完整 12 家入库机场档案总览</h2>
+          <p class="section-desc">
+            统一信息密度与参数结构：每张卡片均完整展示路线类型、支持协议、节点规模、月付/优惠价与优惠码，并直连档案、评测与官方注册入口。
+          </p>
+        </div>
+        <a href="/brands/" class="btn btn-outline btn-sm">进入品牌档案库 →</a>
+      </div>
+
+      <div class="airport-grid">
+        {candidateAirports.map((airport) => (
+          <AirportCard airport={airport} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 06. 套餐价格总览（可切换月付 / 年付 / 一次性） -->
+  <section class="section surface-sand-warm" data-reveal>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-index">04 / PRICING COMPARISON</span>
+          <h2>套餐价格总览与周期对比</h2>
+          <p class="section-desc">
+            支持按月付、年付、一次性按量切换查看各品牌主力套餐原价、流量配额、倍率与可用优惠码。
+          </p>
+        </div>
+        <a href="/pricing/" class="btn btn-dark btn-sm">查看全部套餐数据库 →</a>
+      </div>
+
+      <PricingMatrix primaryOnly={true} showTabs={true} />
+    </div>
+  </section>
+
+  <!-- 07. 品牌档案与深度评测 -->
+  <section class="section" data-reveal>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-index">05 / IN-DEPTH REVIEWS</span>
+          <h2>品牌档案与深度评测（实时同步数据库）</h2>
+          <p class="section-desc">
+            每家机场均设有独立品牌档案页与深度评测报告，同步呈现多周期套餐、优惠码差异与适用人群建议。
+          </p>
+        </div>
+        <a href="/reviews/" class="btn btn-outline btn-sm">查看全部 12 篇深度评测 →</a>
+      </div>
+
+      <div class="grid-editorial-3">
+        {candidateAirports.slice(0, 6).map((brand) => (
+          <article class="card-dossier">
+            <div>
+              <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.7rem;">
+                <AirportLogo src={brand.logo} name={brand.name} slug={brand.slug} size={42} />
+                <div>
+                  <h3 style="font-size: 1.08rem; margin: 0;">
+                    <a href={`/reviews/${brand.reviewSlug}/`}>{brand.name} 2026 深度评测</a>
+                  </h3>
+                  <div class="mono" style="font-size: 0.72rem; color: var(--text-muted); margin-top: 0.15rem;">
+                    {brand.routeSummary} · {brand.nodeCountText}
+                  </div>
+                </div>
+              </div>
+              <p style="margin: 0; font-size: 0.84rem; color: var(--text-secondary); line-height: 1.62;">
+                {brand.tagline}
+              </p>
+            </div>
+            <div style="padding-top: 0.85rem; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: flex-end; gap: 0.5rem;">
+              <AirportPriceSummary airport={brand} />
+              <a href={`/reviews/${brand.reviewSlug}/`} class="btn btn-dark btn-sm">阅读评测 →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 08. 常见问题 FAQ -->
+  <section class="section" data-reveal>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-index">06 / FREQUENTLY ASKED QUESTIONS</span>
+          <h2>2026 机场推荐常见问题</h2>
+        </div>
+        <a href="/faq/" class="btn btn-outline btn-sm">查看全部 FAQ →</a>
+      </div>
+      <FAQAccordion items={homeFaqs} />
+    </div>
+  </section>
+</BaseLayout>

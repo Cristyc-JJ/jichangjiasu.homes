@@ -1,0 +1,69 @@
+---
+import AirportLogo from '@components/Airport/AirportLogo.astro';
+import AirportAffiliateCTA from '@components/Airport/AirportAffiliateCTA.astro';
+import { formatPrice, type EnrichedAirport } from '@utils/airports';
+
+interface Props {
+  airports: EnrichedAirport[];
+}
+
+const { airports } = Astro.props;
+const topThree = airports.slice(0, 3);
+---
+
+<div class="ranking-podium-grid">
+  {topThree.map((airport, idx) => {
+    const rankNum = String(idx + 1).padStart(2, '0');
+    return (
+      <article class:list={['podium-card', { 'is-rank-1': idx === 0 }]}>
+        <div>
+          <div class="podium-badge-row">
+            <span class="podium-rank-pill">TOP #{rankNum}</span>
+            <span class="tag tag-blue">{airport.routeSummary}</span>
+          </div>
+
+          <div class="airport-card-brand">
+            <AirportLogo src={airport.logo} name={airport.name} slug={airport.slug} size={46} />
+            <div style="min-width: 0;">
+              <h3 class="airport-card-name">
+                <a href={`/brands/${airport.slug}/`}>{airport.name}</a>
+              </h3>
+              <div class="airport-card-en">{airport.englishName} · {airport.nodeCountText}</div>
+            </div>
+          </div>
+
+          <p class="airport-card-tagline">{airport.tagline}</p>
+
+          <div class="airport-card-tags">
+            {airport.protocols.slice(0, 3).map((protocol) => (
+              <span class="tag">{protocol}</span>
+            ))}
+            {airport.deviceLimit && <span class="tag tag-teal">{airport.deviceLimit}</span>}
+          </div>
+        </div>
+
+        <div class="airport-card-bottom">
+          <div class="airport-card-price-row">
+            <div>
+              <span class="mono" style="font-size: 1.3rem; font-weight: 850; color: var(--coast-navy);">
+                {formatPrice(airport.entryMonthlyOriginal, '/月起')}
+              </span>
+              {airport.entryMonthlyDiscounted && (
+                <span class="mono" style="font-size: 0.78rem; font-weight: 700; color: var(--coast-coral-hover); margin-left: 0.4rem;">
+                  优惠 {formatPrice(airport.entryMonthlyDiscounted)}
+                </span>
+              )}
+            </div>
+            {airport.couponCode && <span class="coupon-pill">码: {airport.couponCode}</span>}
+          </div>
+
+          <div class="airport-card-actions">
+            <a href={`/brands/${airport.slug}/`} class="btn btn-outline btn-sm">档案</a>
+            <a href={`/reviews/${airport.reviewSlug}/`} class="btn btn-dark btn-sm">评测</a>
+            <AirportAffiliateCTA slug={airport.slug} label="注册体验" variant="primary" size="sm" fullWidth={true} />
+          </div>
+        </div>
+      </article>
+    );
+  })}
+</div>

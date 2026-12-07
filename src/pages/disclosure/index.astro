@@ -1,0 +1,34 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Navigation/Breadcrumbs.astro';
+import { SITE } from '@data/site';
+import { buildBreadcrumbSchema } from '@utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '商业推广披露', url: '/disclosure/' },
+];
+---
+
+<BaseLayout
+  title={`商业推广披露 | ${SITE.name}`}
+  description="机速研究所商业推广与联盟合作透明披露：推广链接不会增加用户成本，亦不干预客观优缺点与风险提示。"
+  jsonLd={buildBreadcrumbSchema(breadcrumbs)}
+>
+  <section class="section-compact surface-grid">
+    <div class="container-narrow">
+      <Breadcrumbs items={breadcrumbs} />
+      <h1>商业推广与联盟链接披露</h1>
+    </div>
+  </section>
+  <section class="section" style="border-bottom: none;">
+    <div class="container-narrow prose">
+      <p>为了支持 <strong>机速研究所（jichangjiasu.homes）</strong> 的域名、服务器维护与长期内容更新，本站部分品牌详情页和评测页中的「官方注册入口」可能包含商业推广合作参数（Affiliate Link）。</p>
+      <ul>
+        <li>通过推广链接注册或购买不会向您收取任何额外费用，部分品牌反而会提供专属折扣优惠码。</li>
+        <li>商业合作不会换取「隐瞒缺点」「虚构测速跑分」或「虚假好评」。每一家收录品牌均如实列明使用限制、设备上限与退款条件。</li>
+        <li>我们始终建议用户首单选择月付或低价体验包，切勿轻信任何单一来源的推荐。</li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

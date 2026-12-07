@@ -1,0 +1,45 @@
+---
+interface Props {
+  src: string;
+  name: string;
+  slug?: string;
+  size?: number;
+  linked?: boolean;
+}
+
+const { src, name, slug, size = 44, linked = true } = Astro.props;
+---
+
+{linked && slug ? (
+  <a
+    href={`/brands/${slug}/`}
+    class="brand-emblem"
+    style={`width: ${size}px; height: ${size}px; padding: 4px;`}
+    aria-label={`进入${name}品牌详情页`}
+  >
+    <img
+      src={src}
+      alt={`${name} 官方品牌 Logo`}
+      width={size - 8}
+      height={size - 8}
+      loading="lazy"
+      decoding="async"
+      style="width: 100%; height: 100%; object-fit: contain;"
+    />
+  </a>
+) : (
+  <span
+    class="brand-emblem"
+    style={`width: ${size}px; height: ${size}px; padding: 4px;`}
+  >
+    <img
+      src={src}
+      alt={`${name} 官方品牌 Logo`}
+      width={size - 8}
+      height={size - 8}
+      loading="lazy"
+      decoding="async"
+      style="width: 100%; height: 100%; object-fit: contain;"
+    />
+  </span>
+)}

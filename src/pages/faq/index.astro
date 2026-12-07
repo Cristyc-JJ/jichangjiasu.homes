@@ -1,0 +1,62 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Navigation/Breadcrumbs.astro';
+import FAQAccordion from '@components/FAQ/FAQAccordion.astro';
+import { SITE } from '@data/site';
+import { buildBreadcrumbSchema, buildFAQSchema } from '@utils/seo';
+
+const faqs = [
+  {
+    question: '2026年机场推荐哪个比较好？',
+    answer: '取决于你的预算与使用场景：日常主力办公与多设备优先考察 IEPL/IPLC 专线型机场；预算敏感与日常影音看高性价比 BGP 中转；每月用量不足 30GB 或作为备用通道则优先选择不限时一次性流量包。你可以在机速研究所品牌档案库中查看首批 12 家正式建档品牌的官方套餐入口进行对比。',
+  },
+  {
+    question: 'IPLC 和 IEPL 专线有什么本质区别？',
+    answer: 'IPLC 属于传统点对点内网专线，IEPL 是基于以太网协议的弹性内网专线。对终端用户来说，两者跨境段均不走公共国际出口拥堵链路，晚高峰稳定性普遍显著优于纯公网直连。',
+  },
+  {
+    question: '机场月付和年付应该怎么选？',
+    answer: '首次购买任何机场一律建议先选月付或 1 元日卡/体验额度，完整观察本地宽带在晚高峰 20:00–23:30 的实际表现 2–4 周后，再决定是否续费季付或半年付。',
+  },
+  {
+    question: '机场流量倍率是什么意思？',
+    answer: '扣减流量 = 实际使用流量 × 节点倍率。例如 1x 节点用 1GB 扣 1GB；2x 节点用 1GB 扣 2GB；0.5x 节点用 1GB 仅扣 0.5GB。',
+  },
+  {
+    question: 'Clash Verge Rev 怎么导入机场订阅？',
+    answer: '在机场后台复制 Clash 专用订阅链接，打开 Clash Verge Rev 左侧「订阅」，粘贴 URL 点击「导入」，在「代理」选择规则模式和节点，最后在「设置」中开启系统代理或 TUN 模式即可。',
+  },
+  {
+    question: '机场晚高峰速度明显下降怎么办？',
+    answer: '可依次尝试：切换负载较低的新加坡/台湾或后排编号节点、切换 Hysteria 2 或 Trojan 协议、刷新一次订阅同步最新入口 IP，以及排查本地 Wi-Fi/路由器与 DNS 配置。',
+  },
+];
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '常见问题 FAQ', url: '/faq/' },
+];
+---
+
+<BaseLayout
+  title={`2026机场推荐与使用常见问题 FAQ | ${SITE.name}`}
+  description="集中解答 2026 机场选购、月付与年付风险、IPLC/IEPL 区别、流量倍率计算、Clash Verge Rev 导入及晚高峰排查等高频问题。"
+  jsonLd={[buildBreadcrumbSchema(breadcrumbs), buildFAQSchema(faqs)]}
+>
+  <section class="section-compact surface-grid">
+    <div class="container-narrow">
+      <Breadcrumbs items={breadcrumbs} />
+      <div class="eyebrow">AEO KNOWLEDGE // FAQ</div>
+      <h1 style="margin-top: 0.75rem;">常见问题解答（FAQ）</h1>
+      <p class="lead" style="margin-top: 0.75rem;">
+        针对 2026 年机场选购、线路协议、客户端使用与售后风控的直接结论汇总。
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="border-bottom: none;">
+    <div class="container-narrow">
+      <FAQAccordion items={faqs} />
+    </div>
+  </section>
+</BaseLayout>

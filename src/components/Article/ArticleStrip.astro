@@ -1,0 +1,32 @@
+---
+import { formatDateCN } from '@utils/airports';
+
+interface Props {
+  href: string;
+  title: string;
+  description: string;
+  category: string;
+  updatedDate: Date;
+  index?: number;
+}
+
+const { href, title, description, category, updatedDate, index } = Astro.props;
+---
+
+<a href={href} class="card-strip">
+  <span class="mono" style="font-size: 0.82rem; font-weight: 800; color: var(--color-electric-blue);">
+    {index !== undefined ? String(index).padStart(2, '0') : 'DOC'}
+  </span>
+  <div>
+    <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+      <span class="tag">{category}</span>
+      <strong style="font-size: 1rem;">{title}</strong>
+    </div>
+    <p style="margin: 0.35rem 0 0; font-size: 0.86rem; color: var(--text-secondary);">
+      {description}
+    </p>
+  </div>
+  <span class="mono" style="font-size: 0.74rem; color: var(--text-muted); white-space: nowrap;">
+    {formatDateCN(updatedDate)} →
+  </span>
+</a>

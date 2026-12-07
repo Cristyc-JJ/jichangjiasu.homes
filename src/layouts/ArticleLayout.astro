@@ -1,0 +1,130 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Navigation/Breadcrumbs.astro';
+import FAQAccordion from '@components/FAQ/FAQAccordion.astro';
+import { SITE } from '@data/site';
+import { formatDateCN } from '@utils/airports';
+import {
+  buildArticleSchema,
+  buildBreadcrumbSchema,
+  buildFAQSchema,
+  type BreadcrumbItem,
+} from '@utils/seo';
+
+interface Props {
+  title: string;
+  description: string;
+  category: string;
+  pubDate: Date;
+  updatedDate: Date;
+  readingTime?: string;
+  answerSummary: string;
+  breadcrumbs: BreadcrumbItem[];
+  faq?: { question: string; answer: string }[];
+  tags?: string[];
+  schemaType?: 'Article' | 'BlogPosting';
+  extraSidebar?: boolean;
+}
+
+const {
+  title,
+  description,
+  category,
+  pubDate,
+  updatedDate,
+  readingTime = '8 分钟',
+  answerSummary,
+  breadcrumbs,
+  faq = [],
+  tags = [],
+  schemaType = 'Article',
+} = Astro.props;
+
+const jsonLd = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildArticleSchema({
+    type: schemaType,
+    title,
+    description,
+    url: Astro.url.pathname,
+    datePublished: formatDateCN(pubDate),
+    dateModified: formatDateCN(updatedDate),
+    section: category,
+  }),
+  buildFAQSchema(faq),
+];
+---
+
+<BaseLayout title={`${title} | ${SITE.name}`} description={description} jsonLd={jsonLd}>
+  <article class="section-compact">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+
+      <div class="layout-with-sidebar">
+        <div>
+          <header style="padding-bottom: 1.5rem; border-bottom: 1px solid rgba(14, 116, 166, 0.16);">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.85rem;">
+              <span class="tag tag-orange">{category}</span>
+              <span class="mono" style="font-size: 0.75rem; color: var(--text-muted);">
+                发布：{formatDateCN(pubDate)} · 更新：{formatDateCN(updatedDate)} · 预计阅读 {readingTime}
+              </span>
+            </div>
+
+            <h1 style="font-size: clamp(1.75rem, 3.2vw, 2.5rem);">{title}</h1>
+
+            <p class="lead" style="margin-top: 0.9rem; font-size: 1.05rem;">
+              {description}
+            </p>
+          </header>
+
+          <!-- AEO Answer-First 核心结论 -->
+          <div class="answer-first-box">
+            <div class="answer-first-label">ANSWER-FIRST // 核心结论速览</div>
+            <p>{answerSummary}</p>
+          </div>
+
+          <div class="prose">
+            <slot />
+          </div>
+
+          {faq.length > 0 && (
+            <section style="margin-top: 3rem;">
+              <h2 style="margin-bottom: 1rem;">常见问题解答（FAQ）</h2>
+              <FAQAccordion items={faq} />
+            </section>
+          )}
+
+          {tags.length > 0 && (
+            <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border-subtle);">
+              {tags.map((t) => (
+                <span class="tag">#{t}</span>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <aside class="sidebar-sticky" data-pagefind-ignore>
+          <slot name="sidebar" />
+
+          <div class="sidebar-module">
+            <div class="sidebar-module-title">QUICK NAVIGATION</div>
+            <ul style="list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; font-size: 0.88rem;">
+              <li><a href="/ranking/">→ 2026 机场排行榜（可筛选）</a></li>
+              <li><a href="/pricing/">→ 全品牌套餐价格对比表</a></li>
+              <li><a href="/brands/">→ 机场品牌档案库</a></li>
+              <li><a href="/guides/beginner-airport-buying-guide/">→ 新手机场选购 6 步清单</a></li>
+              <li><a href="/tutorials/clash-verge-rev-guide/">→ Clash Verge Rev 配置教程</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-module" style="background: var(--bg-subtle);">
+            <div class="sidebar-module-title">TRANSPARENCY</div>
+            <p style="font-size: 0.82rem; color: var(--text-secondary); margin: 0;">
+              {SITE.disclosureShort}
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

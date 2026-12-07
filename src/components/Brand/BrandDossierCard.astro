@@ -1,0 +1,12 @@
+---
+import AirportInfoCard from '@components/Airport/AirportInfoCard.astro';
+import type { EnrichedAirport } from '@utils/airports';
+
+interface Props {
+  airport: EnrichedAirport;
+}
+
+const { airport } = Astro.props;
+---
+
+<AirportInfoCard airport={airport} featured={false} />

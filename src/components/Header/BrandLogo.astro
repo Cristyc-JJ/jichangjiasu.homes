@@ -1,0 +1,66 @@
+---
+interface Props {
+  theme?: 'light' | 'dark';
+  size?: number;
+}
+
+const { theme = 'light', size = 38 } = Astro.props;
+const gradId = theme === 'dark' ? 'logoGradDark' : 'logoGradLight';
+---
+
+<a href="/" class="brand-lockup" aria-label="机速研究所 首页">
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 64 64"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <defs>
+      <linearGradient id={gradId} x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+        {theme === 'dark' ? (
+          <>
+            <stop offset="0%" stop-color="#E0F2FE" />
+            <stop offset="100%" stop-color="#CCFBF1" />
+          </>
+        ) : (
+          <>
+            <stop offset="0%" stop-color="#0284C7" />
+            <stop offset="100%" stop-color="#14B8A6" />
+          </>
+        )}
+      </linearGradient>
+    </defs>
+    <rect width="64" height="64" rx="18" fill={`url(#${gradId})`} />
+    <!-- Soft Wave Arc -->
+    <path
+      d="M11 46C21 41 31 51 41 46C46 43.5 50 42.5 54 44"
+      stroke={theme === 'dark' ? '#0284C7' : '#FFFFFF'}
+      stroke-opacity="0.35"
+      stroke-width="2.5"
+      stroke-linecap="round"
+    />
+    <!-- Rounded Letter J Speed Curve -->
+    <path
+      d="M38 15V35C38 41.6274 32.6274 47 26 47H19"
+      stroke={theme === 'dark' ? '#0E2A3D' : '#FFFFFF'}
+      stroke-width="5.2"
+      stroke-linecap="round"
+    />
+    <!-- Sunlit Coral Speed Arrow -->
+    <path
+      d="M21 25H43L36 18"
+      stroke="#FF7A59"
+      stroke-width="4.6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <!-- Relay Node Dot -->
+    <circle cx="19" cy="47" r="4.2" fill={theme === 'dark' ? '#14B8A6' : '#FEF3C7'} />
+  </svg>
+  <span class="brand-name-wrap">
+    <span class="brand-name-cn">机速研究所</span>
+    <span class="brand-name-en">JICHANG JIASU · SPEED LAB</span>
+  </span>
+</a>

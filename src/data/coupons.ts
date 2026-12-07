@@ -1,0 +1,133 @@
+export interface AirportCoupon {
+  airportSlug: string;
+  brandName: string;
+  code: string;
+  discountLabel: string;
+  scope: string;
+  sourceDate: string;
+  collectedAt: string;
+  sourceUrl: string;
+}
+
+export const COUPONS: AirportCoupon[] = [
+  {
+    airportSlug: 'bianyuanjiedian',
+    brandName: '边缘节点',
+    code: 'xk808',
+    discountLabel: '8 折（参考页面标注）',
+    scope: '结算页核验适用套餐',
+    sourceDate: '2026-12',
+    collectedAt: '2026-12-07',
+    sourceUrl: 'https://fanqiangjichang.cc/',
+  },
+  {
+    airportSlug: 'jilianyun',
+    brandName: '极连云',
+    code: 'JLY888',
+    discountLabel: '官方优惠码',
+    scope: '结算页核验实时折扣',
+    sourceDate: '2026-12',
+    collectedAt: '2026-12-07',
+    sourceUrl: 'https://fanqiangjichang.cc/',
+  },
+  {
+    airportSlug: 'guangnianti',
+    brandName: '光年梯',
+    code: 'GNT80',
+    discountLabel: '8 折（参考页面标注）',
+    scope: '结算页核验适用套餐',
+    sourceDate: '2026-12',
+    collectedAt: '2026-12-07',
+    sourceUrl: 'https://fanqiangjichang.cc/',
+  },
+  {
+    airportSlug: 'sujie',
+    brandName: '速界',
+    code: 'sujie888',
+    discountLabel: '官方优惠码',
+    scope: '结算页核验实时折扣',
+    sourceDate: '2026-12',
+    collectedAt: '2026-12-07',
+    sourceUrl: 'https://fanqiangjichang.cc/',
+  },
+  {
+    airportSlug: 'kuaili',
+    brandName: '快狸',
+    code: 'kl888',
+    discountLabel: '官方优惠码',
+    scope: '结算页核验实时折扣',
+    sourceDate: '2026-12',
+    collectedAt: '2026-12-07',
+    sourceUrl: 'https://fanqiangjichang.cc/',
+  },
+  {
+    airportSlug: 'kexinyun',
+    brandName: '可信云',
+    code: 'kxy80',
+    discountLabel: '8 折（参考页面标注）',
+    scope: '结算页核验适用套餐',
+    sourceDate: '2026-12',
+    collectedAt: '2026-12-07',
+    sourceUrl: 'https://fanqiangjichang.cc/',
+  },
+  {
+    airportSlug: 'yunjiexian',
+    brandName: '云界线',
+    code: 'yjx888',
+    discountLabel: '7 折（参考页面标注）',
+    scope: '月付原价参考 ¥22 起，折后参考 ¥15.40 起',
+    sourceDate: '2026-12',
+    collectedAt: '2026-12-07',
+    sourceUrl: 'https://fanqiangjichang.cc/',
+  },
+  {
+    airportSlug: 'dalaoyun',
+    brandName: '大佬云',
+    code: 'dly88',
+    discountLabel: '7 折（参考页面标注）',
+    scope: '月付原价参考 ¥23 起，折后参考 ¥16.10 起',
+    sourceDate: '2026-12',
+    collectedAt: '2026-12-07',
+    sourceUrl: 'https://fanqiangjichang.cc/',
+  },
+  {
+    airportSlug: 'huanqiuti',
+    brandName: '环球梯',
+    code: 'HQ66',
+    discountLabel: '7 折（参考页面标注）',
+    scope: '月付原价参考 ¥22 起，折后参考 ¥15.40 起',
+    sourceDate: '2026-12',
+    collectedAt: '2026-12-07',
+    sourceUrl: 'https://fanqiangjichang.cc/',
+  },
+  {
+    airportSlug: 'shandianshu',
+    brandName: '闪电鼠',
+    code: 'sd88',
+    discountLabel: '7 折（参考页面标注）',
+    scope: '月付原价参考 ¥22 起，折后参考 ¥15.40 起',
+    sourceDate: '2026-12',
+    collectedAt: '2026-12-07',
+    sourceUrl: 'https://fanqiangjichang.cc/',
+  },
+  {
+    airportSlug: 'liulianyun',
+    brandName: '榴莲云',
+    code: 'll88',
+    discountLabel: '7 折（参考页面标注）',
+    scope: '月付原价参考 ¥24 起，折后参考 ¥16.80 起',
+    sourceDate: '2026-12',
+    collectedAt: '2026-12-07',
+    sourceUrl: 'https://fanqiangjichang.cc/',
+  },
+  {
+    airportSlug: 'shenxing',
+    brandName: '神行加速',
+    code: 'sx0077',
+    discountLabel: '7 折（参考页面标注）',
+    scope: '月付原价参考 ¥23 起，折后参考 ¥16.10 起',
+    sourceDate: '2026-12',
+    collectedAt: '2026-12-07',
+    sourceUrl: 'https://fanqiangjichang.cc/',
+  },
+];

@@ -1,0 +1,131 @@
+---
+import { AIRPORTS } from '@data/airports';
+import { SITE } from '@data/site';
+---
+
+<section class="hero-coast-outer">
+  <div class="hero-coast-shell" id="heroBeachShell">
+    <div class="hero-coast-bg" id="heroParallaxBg" aria-hidden="true"></div>
+    <div class="hero-coast-veil" aria-hidden="true"></div>
+    <div class="hero-sun-glow" aria-hidden="true"></div>
+
+    <div class="container hero-coast-inner">
+      <div class="hero-coast-grid">
+        <div class="animate-in">
+          <div class="hero-kicker">
+            <span class="hero-kicker-dot" aria-hidden="true"></span>
+            <span>JICHANG JIASU · SPEED LAB // 2026 COASTAL EDITION</span>
+          </div>
+
+          <h1 class="hero-coast-title">
+            2026机场推荐与排行榜：找到适合自己的网络加速服务
+          </h1>
+
+          <p class="hero-coast-sub">
+            机速研究所专注 2026 机场推荐、品牌档案、套餐价格对比与线路协议百科。以透明资料与清晰决策路径，帮你在复杂套餐中快速选出稳定可靠的加速方案。
+          </p>
+
+          <!-- 首页首屏搜索入口 -->
+          <form action="/search/" method="get" class="hero-search-form" role="search" aria-label="站内机场与教程搜索">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color: var(--coast-cerulean); flex-shrink: 0;" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20L16.2 16.2" />
+            </svg>
+            <input
+              type="search"
+              name="q"
+              class="hero-search-input"
+              placeholder="搜索机场品牌、IPLC/IEPL、月付或教程..."
+              aria-label="搜索关键词"
+            />
+            <button type="submit" class="btn btn-dark btn-sm">全站检索</button>
+          </form>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.35rem;">
+            <a href="#quick-picks" class="btn btn-primary">30秒快速选机场 ↓</a>
+            <a href="/ranking/" class="btn btn-dark">查看 2026 机场排行榜 →</a>
+            <a href="/pricing/" class="btn btn-outline">套餐价格对比表</a>
+          </div>
+        </div>
+
+        <aside class="hero-glass-stat animate-in animate-delay-1" aria-label="机速研究所数据概览">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+            <span class="mono" style="font-size: 0.72rem; font-weight: 700; color: var(--coast-cerulean);">
+              EDITORIAL DATABASE
+            </span>
+            <span class="tag tag-teal">2026.12 UPDATED</span>
+          </div>
+
+          <div class="hero-stat-row">
+            <div class="hero-stat-cell">
+              <div class="hero-stat-num">{AIRPORTS.length} 家</div>
+              <div class="hero-stat-label">正式入库品牌档案</div>
+            </div>
+            <div class="hero-stat-cell">
+              <div class="hero-stat-num">100%</div>
+              <div class="hero-stat-label">公开资料透明核对</div>
+            </div>
+            <div class="hero-stat-cell">
+              <div class="hero-stat-num">6 场景</div>
+              <div class="hero-stat-label">按需求快速匹配</div>
+            </div>
+            <div class="hero-stat-cell">
+              <div class="hero-stat-num">4 大类</div>
+              <div class="hero-stat-label">线路/协议/教程/排障</div>
+            </div>
+          </div>
+
+          <p style="margin: 0; font-size: 0.78rem; color: var(--text-secondary); line-height: 1.62;">
+            {SITE.disclosureShort}
+          </p>
+        </aside>
+      </div>
+
+      <!-- 4 个海岸毛玻璃快捷入口 -->
+      <div class="hero-quick-links animate-in animate-delay-2">
+        <a href="/recommend/" class="hero-quick-card">
+          <span class="hero-quick-idx">01 / RECOMMEND</span>
+          <span class="hero-quick-title">2026 机场推荐</span>
+          <span class="hero-quick-sub">开篇直接结论与分场景选型</span>
+        </a>
+        <a href="/ranking/" class="hero-quick-card">
+          <span class="hero-quick-idx">02 / RANKING</span>
+          <span class="hero-quick-title">机场综合排行榜</span>
+          <span class="hero-quick-sub">支持按线路、价格与周期筛选</span>
+        </a>
+        <a href="/pricing/" class="hero-quick-card">
+          <span class="hero-quick-idx">03 / PRICING</span>
+          <span class="hero-quick-title">套餐价格总览</span>
+          <span class="hero-quick-sub">月付 / 年付 / 一次性横向对比</span>
+        </a>
+        <a href="/tutorials/" class="hero-quick-card">
+          <span class="hero-quick-idx">04 / TUTORIALS</span>
+          <span class="hero-quick-title">客户端与百科</span>
+          <span class="hero-quick-sub">Clash / Shadowrocket / sing-box</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 多层动态海浪过渡（随时间与滚动滑行） -->
+    <div class="hero-wave-layer" aria-hidden="true">
+      <svg class="hero-wave-svg wave-layer-back" viewBox="0 0 2880 120" preserveAspectRatio="none">
+        <path
+          d="M0,64 C360,18 720,108 1080,58 C1440,8 1800,98 2160,52 C2520,12 2700,76 2880,64 L2880,120 L0,120 Z"
+          fill="rgba(126, 200, 227, 0.34)"
+        />
+      </svg>
+      <svg class="hero-wave-svg wave-layer-mid" viewBox="0 0 2880 120" preserveAspectRatio="none">
+        <path
+          d="M0,78 C420,34 840,114 1260,68 C1680,22 2100,106 2520,62 C2700,42 2790,74 2880,78 L2880,120 L0,120 Z"
+          fill="rgba(229, 243, 248, 0.58)"
+        />
+      </svg>
+      <svg class="hero-wave-svg wave-layer-front" viewBox="0 0 2880 120" preserveAspectRatio="none">
+        <path
+          d="M0,90 C320,56 640,116 960,84 C1280,52 1600,112 1920,82 C2240,52 2560,110 2880,86 L2880,120 L0,120 Z"
+          fill="rgba(245, 248, 250, 0.96)"
+        />
+      </svg>
+    </div>
+  </div>
+</section>

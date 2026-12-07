@@ -1,0 +1,33 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Navigation/Breadcrumbs.astro';
+import { SITE } from '@data/site';
+import { buildBreadcrumbSchema } from '@utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '隐私政策', url: '/privacy/' },
+];
+---
+
+<BaseLayout
+  title={`隐私政策 | ${SITE.name}`}
+  description="机速研究所隐私政策：说明静态网站架构下的数据最小化原则与第三方外部链接说明。"
+  jsonLd={buildBreadcrumbSchema(breadcrumbs)}
+>
+  <section class="section-compact surface-grid">
+    <div class="container-narrow">
+      <Breadcrumbs items={breadcrumbs} />
+      <h1>隐私政策</h1>
+    </div>
+  </section>
+  <section class="section" style="border-bottom: none;">
+    <div class="container-narrow prose">
+      <p><strong>机速研究所（jichangjiasu.homes）</strong> 为纯静态内容站点，不设立用户账号注册系统，不主动收集或存储您的个人身份信息、支付信息或浏览轨迹。</p>
+      <h2>站内搜索与本地脚本</h2>
+      <p>本站使用开源静态搜索工具 Pagefind 在浏览器本地执行全文检索，您的搜索关键词不会上传至第三方广告分析服务器。</p>
+      <h2>第三方外部网站</h2>
+      <p>当您通过本站跳转至外部服务商网站时，该外部站点的隐私政策独立生效，请在使用前仔细阅读对应服务商条款。</p>
+    </div>
+  </section>
+</BaseLayout>

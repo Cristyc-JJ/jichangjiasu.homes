@@ -1,0 +1,61 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Navigation/Breadcrumbs.astro';
+import ArticleStrip from '@components/Article/ArticleStrip.astro';
+import { SITE } from '@data/site';
+import { buildBreadcrumbSchema } from '@utils/seo';
+
+const allDocs = await getCollection('knowledge');
+const sections = ['机场基础', '网络线路', '协议百科', '故障排查'] as const;
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '网络加速知识百科', url: '/knowledge/' },
+];
+---
+
+<BaseLayout
+  title={`网络加速知识百科：机场基础、IPLC/IEPL线路、协议与故障排查 | ${SITE.name}`}
+  description="系统梳理机场基础、IPLC/IEPL/CN2 GIA/BGP 网络线路原理、Shadowsocks 2022/VLESS-REALITY/Hysteria 2 协议对比与晚高峰故障排查。"
+  jsonLd={buildBreadcrumbSchema(breadcrumbs)}
+>
+  <section class="section-compact surface-grid">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <div class="eyebrow">KNOWLEDGE LAB // ENCYCLOPEDIA</div>
+      <h1 style="margin-top: 0.75rem;">网络加速与机场技术知识库</h1>
+      <p class="lead" style="margin-top: 0.85rem; max-width: 64ch;">
+        用工程视角拆解网络加速核心概念，分为机场基础、网络线路、协议百科与故障排查四大模块，帮助用户建立独立判断能力。
+      </p>
+    </div>
+  </section>
+
+  {sections.map((sec, sIdx) => {
+    const docs = allDocs.filter((d) => d.data.subSection === sec);
+    return (
+      <section class="section" style={sIdx % 2 === 1 ? 'background: var(--bg-subtle);' : ''}>
+        <div class="container">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="section-index">0{sIdx + 1} / KNOWLEDGE MODULE</span>
+              <h2>{sec}</h2>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+            {docs.map((doc, idx) => (
+              <ArticleStrip
+                href={`/knowledge/${doc.id}/`}
+                title={doc.data.title}
+                description={doc.data.description}
+                category={doc.data.subSection}
+                updatedDate={doc.data.updatedDate}
+                index={idx + 1}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  })}
+</BaseLayout>

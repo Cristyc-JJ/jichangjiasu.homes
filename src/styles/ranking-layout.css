@@ -1,0 +1,205 @@
+/* ==========================================================================
+   V3.0 Ranking Layout: Top 3 Podium Cards & Clean Ranking List
+   ========================================================================== */
+
+/* Top 3 Horizontal Podium Cards (Replaces the asymmetric #01 + 4 small cards) */
+.ranking-podium-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.podium-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.6rem;
+  border-radius: var(--radius-card);
+  background: var(--bg-card);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--ease-base), box-shadow var(--ease-base), border-color var(--ease-fast);
+}
+
+.podium-card:hover {
+  background: #ffffff;
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(29, 112, 136, 0.3);
+}
+
+.podium-card.is-rank-1 {
+  background:
+    radial-gradient(circle at 92% 8%, rgba(216, 154, 60, 0.14), transparent 46%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(241, 247, 250, 0.92) 100%);
+  border-color: rgba(29, 112, 136, 0.28);
+}
+
+.podium-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.podium-rank-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.8rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  background: var(--coast-navy);
+  color: #ffffff;
+}
+
+.podium-card.is-rank-1 .podium-rank-pill {
+  background: linear-gradient(135deg, var(--coast-coral) 0%, var(--coast-gold) 100%);
+}
+
+/* Filter Toolbar */
+.filter-toolbar {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, minmax(0, 1fr)) auto;
+  gap: var(--space-3);
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--radius-card);
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-card);
+  margin-bottom: var(--space-6);
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.filter-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.filter-input,
+.filter-select {
+  width: 100%;
+  padding: 0.58rem 0.95rem;
+  border: 1px solid rgba(11, 37, 56, 0.14);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.92);
+  font-size: var(--text-sm);
+  color: var(--coast-navy);
+}
+
+.filter-input:focus,
+.filter-select:focus {
+  outline: none;
+  border-color: var(--coast-cerulean);
+  box-shadow: 0 0 0 3px rgba(29, 112, 136, 0.12);
+}
+
+/* Unified Ranking List Rows */
+.ranking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.ranking-row {
+  display: grid;
+  grid-template-columns: 64px 1.3fr 1.05fr 0.85fr 215px;
+  gap: var(--space-5);
+  align-items: center;
+  padding: 1.2rem 1.45rem;
+  border-radius: var(--radius-card);
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--ease-base), box-shadow var(--ease-base), background-color var(--ease-fast), border-color var(--ease-fast);
+}
+
+.ranking-row:hover {
+  background: #ffffff;
+  border-color: rgba(29, 112, 136, 0.28);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-3px);
+}
+
+.rank-num {
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  font-weight: 850;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--coast-cerulean);
+  text-align: center;
+}
+
+.rank-brand-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 0.35rem;
+}
+
+.rank-brand-name {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--coast-navy);
+}
+
+.rank-brand-name:hover {
+  color: var(--coast-cerulean);
+}
+
+.rank-brand-en {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.rank-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem 0.9rem;
+  font-size: var(--text-xs);
+  margin: 0;
+}
+
+.rank-meta-item dt {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+}
+
+.rank-meta-item dd {
+  margin: 0.1rem 0 0;
+  font-weight: 650;
+  color: var(--coast-navy);
+}
+
+.rank-price-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.rank-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}

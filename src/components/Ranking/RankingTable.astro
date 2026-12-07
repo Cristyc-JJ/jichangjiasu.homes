@@ -1,0 +1,191 @@
+---
+import AirportLogo from '@components/Airport/AirportLogo.astro';
+import AirportPriceSummary from '@components/Airport/AirportPriceSummary.astro';
+import AirportAffiliateCTA from '@components/Airport/AirportAffiliateCTA.astro';
+import type { EnrichedAirport } from '@utils/airports';
+
+interface Props {
+  airports: EnrichedAirport[];
+  showFilters?: boolean;
+}
+
+const { airports, showFilters = true } = Astro.props;
+---
+
+<div class="ranking-widget" data-ranking-widget>
+  {showFilters && (
+    <div class="filter-toolbar" style="grid-template-columns: 1.5fr 1fr 1fr auto;" role="region" aria-label="机场排行榜筛选器">
+      <div class="filter-field">
+        <label for="rankSearch" class="filter-label">品牌 / 协议 / 优惠码 / 线路搜索</label>
+        <input
+          id="rankSearch"
+          type="search"
+          class="filter-input"
+          placeholder="例如：边缘节点、IPLC、VLESS、xk808、不限时..."
+        />
+      </div>
+
+      <div class="filter-field">
+        <label for="filterCategory" class="filter-label">分类排行榜</label>
+        <select id="filterCategory" class="filter-select">
+          <option value="all">全部 12 家品牌</option>
+          <option value="IPLC/IEPL专线">IPLC / IEPL 专线</option>
+          <option value="高性价比月付">高性价比月付</option>
+          <option value="不限时/年付">不限时 / 轻量年付</option>
+          <option value="大流量/多端">大流量 / 多端主力</option>
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label for="filterPrice" class="filter-label">月付原价区间</label>
+        <select id="filterPrice" class="filter-select">
+          <option value="all">全部价位</option>
+          <option value="under20">¥20/月以内</option>
+          <option value="20to23">¥20 – ¥23/月</option>
+          <option value="over23">¥24/月及以上</option>
+        </select>
+      </div>
+
+      <div class="filter-field" style="justify-content: flex-end;">
+        <button type="button" id="resetFiltersBtn" class="btn btn-outline btn-sm" style="height: 41px;">
+          重置筛选
+        </button>
+      </div>
+    </div>
+  )}
+
+  <div class="ranking-list" id="rankingList">
+    {airports.map((item) => {
+      const searchBlob = [
+        item.name,
+        item.englishName,
+        item.slug,
+        item.routeSummary,
+        item.protocols.join(' '),
+        item.couponCode,
+        item.scenarios.join(' '),
+      ]
+        .join(' ')
+        .toLowerCase();
+
+      return (
+        <article
+          class="ranking-row"
+          data-search={searchBlob}
+          data-categories={item.categoryTags.join('|')}
+          data-price={item.entryMonthlyOriginal}
+        >
+          <div
+            class="rank-num"
+            title="公开资料参考展示序号"
+            data-count={item.order}
+            data-pad="2"
+          >
+            {String(item.order).padStart(2, '0')}
+          </div>
+
+          <div>
+            <div class="rank-brand-head">
+              <AirportLogo src={item.logo} name={item.name} slug={item.slug} size={42} />
+              <div>
+                <a href={`/brands/${item.slug}/`} class="rank-brand-name">
+                  {item.name}
+                </a>
+                <div class="rank-brand-en">{item.englishName} · {item.nodeCountText}</div>
+              </div>
+              <span class="tag tag-blue">{item.routeSummary}</span>
+            </div>
+            <p style="margin: 0; font-size: 0.84rem; color: var(--text-secondary);">
+              {item.tagline}
+            </p>
+          </div>
+
+          <dl class="rank-meta-grid">
+            <div class="rank-meta-item">
+              <dt>支持协议</dt>
+              <dd>{item.protocols.join(' / ')}</dd>
+            </div>
+            <div class="rank-meta-item">
+              <dt>节点与设备</dt>
+              <dd>{item.nodeCountText}{item.deviceLimit ? ` · ${item.deviceLimit}` : ''}</dd>
+            </div>
+            {item.multiplier && (
+              <div class="rank-meta-item">
+                <dt>流量倍率</dt>
+                <dd>{item.multiplier}</dd>
+              </div>
+            )}
+            <div class="rank-meta-item">
+              <dt>记录日期</dt>
+              <dd class="mono">{item.collectedAt}</dd>
+            </div>
+          </dl>
+
+          <div class="rank-price-box">
+            <AirportPriceSummary airport={item} />
+          </div>
+
+          <div class="rank-actions">
+            <AirportAffiliateCTA slug={item.slug} label="查看官方套餐" variant="primary" size="sm" fullWidth={true} />
+            <div style="display: flex; gap: 0.4rem;">
+              <a href={`/brands/${item.slug}/`} class="btn btn-outline btn-sm" style="flex: 1;">详情</a>
+              <a href={`/reviews/${item.reviewSlug}/`} class="btn btn-outline btn-sm" style="flex: 1;">评测</a>
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+
+  <div id="rankingEmpty" class="empty-filter-state" hidden>
+    当前筛选条件下暂无匹配品牌，请清空关键词或切换分类查看。
+  </div>
+</div>
+
+{showFilters && (
+  <script>
+    const searchInput = document.getElementById('rankSearch') as HTMLInputElement | null;
+    const catSelect = document.getElementById('filterCategory') as HTMLSelectElement | null;
+    const priceSelect = document.getElementById('filterPrice') as HTMLSelectElement | null;
+    const resetBtn = document.getElementById('resetFiltersBtn');
+    const rows = Array.from(document.querySelectorAll<HTMLElement>('#rankingList .ranking-row'));
+    const emptyEl = document.getElementById('rankingEmpty');
+
+    function applyFilters() {
+      const q = (searchInput?.value ?? '').trim().toLowerCase();
+      const cat = catSelect?.value ?? 'all';
+      const priceRange = priceSelect?.value ?? 'all';
+      let visibleCount = 0;
+
+      for (const row of rows) {
+        const blob = row.dataset.search ?? '';
+        const cats = (row.dataset.categories ?? '').split('|');
+        const price = Number(row.dataset.price ?? '0');
+
+        let ok = true;
+        if (q && !blob.includes(q)) ok = false;
+        if (cat !== 'all' && !cats.includes(cat)) ok = false;
+        if (priceRange === 'under20' && price >= 20) ok = false;
+        if (priceRange === '20to23' && (price < 20 || price > 23)) ok = false;
+        if (priceRange === 'over23' && price < 24) ok = false;
+
+        row.hidden = !ok;
+        if (ok) visibleCount++;
+      }
+
+      if (emptyEl) {
+        emptyEl.hidden = visibleCount > 0;
+      }
+    }
+
+    searchInput?.addEventListener('input', applyFilters);
+    catSelect?.addEventListener('change', applyFilters);
+    priceSelect?.addEventListener('change', applyFilters);
+    resetBtn?.addEventListener('click', () => {
+      if (searchInput) searchInput.value = '';
+      if (catSelect) catSelect.value = 'all';
+      if (priceSelect) priceSelect.value = 'all';
+      applyFilters();
+    });
+  </script>
+)}

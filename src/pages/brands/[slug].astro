@@ -1,0 +1,271 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Navigation/Breadcrumbs.astro';
+import SectionToc from '@components/Navigation/SectionToc.astro';
+import AirportLogo from '@components/Airport/AirportLogo.astro';
+import AirportPriceSummary from '@components/Airport/AirportPriceSummary.astro';
+import AirportPriceTable from '@components/Airport/AirportPriceTable.astro';
+import AirportAffiliateCTA from '@components/Airport/AirportAffiliateCTA.astro';
+import AirportSourceNote from '@components/Airport/AirportSourceNote.astro';
+import FAQAccordion from '@components/FAQ/FAQAccordion.astro';
+import { AIRPORTS } from '@data/airports';
+import { SITE } from '@data/site';
+import { enrichAirport } from '@utils/airports';
+import { buildBreadcrumbSchema, buildFAQSchema } from '@utils/seo';
+
+export function getStaticPaths() {
+  return AIRPORTS.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+const { brand } = Astro.props;
+const airport = enrichAirport(brand);
+const orderStr = String(airport.order).padStart(2, '0');
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '机场品牌大全', url: '/brands/' },
+  { name: airport.name, url: `/brands/${airport.slug}/` },
+];
+
+const jsonLd = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildFAQSchema(airport.faq),
+];
+
+const brandToc = [
+  { id: 'brand-plans', label: '套餐价格表' },
+  { id: 'brand-network', label: '线路、地区与协议' },
+  { id: 'brand-pros-cons', label: '优势与注意事项' },
+  { id: 'brand-faq-entry', label: 'FAQ 与官方入口' },
+];
+---
+
+<BaseLayout
+  title={`${airport.name}（${airport.englishName}）2026套餐价格、优惠码与线路档案 | ${SITE.name}`}
+  description={`${airport.name}（${airport.englishName}）2026公开资料档案：${airport.routeSummary}、${airport.nodeCountText}，支持 ${airport.protocols.join('/')}，含月付/年付套餐价格、优惠码 ${airport.couponCode} 与官方注册入口。`}
+  jsonLd={jsonLd}
+>
+  <section class="section-compact surface-grid">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+
+      <div class="grid-asymmetric-hero" style="align-items: start;">
+        <div>
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <AirportLogo src={airport.logo} name={airport.name} slug={airport.slug} size={60} />
+            <div>
+              <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                <span class="tag tag-blue">#{orderStr} · {airport.routeSummary}</span>
+                <span class="tag">公开资料参考</span>
+                <span class="mono" style="font-size: 0.74rem; color: var(--text-muted);">
+                  记录日期：{airport.collectedAt}
+                </span>
+              </div>
+              <h1 style="margin-top: 0.35rem; font-size: clamp(1.85rem, 3.5vw, 2.6rem);">
+                {airport.name}
+                <span style="font-weight: 400; color: var(--text-muted); font-size: 0.58em; margin-left: 0.45rem;">
+                  {airport.englishName}
+                </span>
+              </h1>
+            </div>
+          </div>
+
+          <p class="lead" style="margin-top: 1rem;">{airport.introduction}</p>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.4rem; align-items: flex-start;">
+            <AirportAffiliateCTA slug={airport.slug} label="查看官方套餐" variant="primary" />
+            <AirportAffiliateCTA slug={airport.slug} label="前往机场官网" variant="dark" />
+            <a href={`/reviews/${airport.reviewSlug}/`} class="btn btn-outline">阅读深度评测 →</a>
+          </div>
+        </div>
+
+        <div class="sidebar-module">
+          <div class="sidebar-module-title">BRAND SPEC SHEET // 核心资料速览</div>
+          <AirportPriceSummary airport={airport} />
+
+          <dl class="rank-meta-grid" style="grid-template-columns: 1fr; gap: 0.65rem; margin-top: 1rem;">
+            <div class="rank-meta-item">
+              <dt>核心线路</dt>
+              <dd>{airport.routeSummary}</dd>
+            </div>
+            <div class="rank-meta-item">
+              <dt>节点规模</dt>
+              <dd>{airport.nodeCountText}</dd>
+            </div>
+            <div class="rank-meta-item">
+              <dt>支持协议</dt>
+              <dd>{airport.protocols.join(' / ')}</dd>
+            </div>
+            {airport.multiplier && (
+              <div class="rank-meta-item">
+                <dt>流量倍率</dt>
+                <dd>{airport.multiplier}</dd>
+              </div>
+            )}
+            {airport.deviceLimit && (
+              <div class="rank-meta-item">
+                <dt>设备限制</dt>
+                <dd>{airport.deviceLimit}</dd>
+              </div>
+            )}
+            <div class="rank-meta-item">
+              <dt>优惠码</dt>
+              <dd>
+                <span class="coupon-pill">{airport.couponCode}</span>
+                <span style="display: block; font-size: 0.74rem; color: var(--text-muted); margin-top: 0.2rem;">
+                  {airport.discountNote}
+                </span>
+              </dd>
+            </div>
+          </dl>
+
+          <div style="margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--border-subtle);">
+            <AirportAffiliateCTA
+              slug={airport.slug}
+              label="注册体验"
+              variant="primary"
+              size="sm"
+              fullWidth={true}
+              showDisclosure={true}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <SectionToc items={brandToc} ariaLabel={`${airport.name}详情章节导航`} />
+
+  <!-- 01 / 独立套餐价格表 -->
+  <section id="brand-plans" class="section" data-reveal>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-index">01 / PLANS & PRICING</span>
+          <h2>{airport.name}套餐价格明细表</h2>
+          <p class="section-desc">
+            严格区分月付、季付、半年付、年付与一次性实际支付价格；套餐以官方结算为准。
+          </p>
+        </div>
+        <AirportAffiliateCTA slug={airport.slug} label="查看官方套餐" variant="primary" size="sm" />
+      </div>
+
+      <AirportPriceTable plans={airport.planItems} showBrandColumn={false} />
+
+      <div style="margin-top: 1.25rem;">
+        <AirportSourceNote
+          sourceIds={airport.sources}
+          collectedAt={airport.collectedAt}
+          conflicts={airport.conflicts}
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 / 线路、地区、协议与客户端 -->
+  <section id="brand-network" class="section surface-ocean-mist" data-reveal>
+    <div class="container">
+      <div class="grid-editorial-2">
+        <div class="card-dossier">
+          <div>
+            <span class="section-index">02 / ROUTES & PROTOCOLS</span>
+            <h2 style="margin-top: 0.4rem; font-size: 1.35rem;">线路架构、节点与协议支持</h2>
+
+            <div style="margin-top: 1rem;">
+              <div class="filter-label">线路架构</div>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.35rem;">
+                {airport.routes.map((r) => <span class="tag tag-blue">{r}</span>)}
+              </div>
+            </div>
+
+            <div style="margin-top: 1rem;">
+              <div class="filter-label">支持协议</div>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.35rem;">
+                {airport.protocols.map((p) => <span class="tag">{p}</span>)}
+              </div>
+            </div>
+
+            <div style="margin-top: 1rem;">
+              <div class="filter-label">覆盖地区（{airport.nodeCountText}）</div>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.35rem;">
+                {airport.regions.map((rg) => <span class="tag">{rg}</span>)}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-dossier">
+          <div>
+            <span class="section-index">03 / CLIENTS & SCENARIOS</span>
+            <h2 style="margin-top: 0.4rem; font-size: 1.35rem;">客户端兼容与适用场景</h2>
+
+            <div style="margin-top: 1rem;">
+              <div class="filter-label">主流客户端兼容</div>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.35rem;">
+                {airport.supportedClients.map((c) => <span class="tag tag-dark">{c}</span>)}
+              </div>
+            </div>
+
+            <div style="margin-top: 1rem;">
+              <div class="filter-label">推荐适用场景</div>
+              <ul style="margin: 0.45rem 0 0; padding-left: 1.2rem; font-size: 0.9rem; color: var(--text-secondary);">
+                {airport.scenarios.map((s) => <li style="margin-bottom: 0.3rem;">{s}</li>)}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 优势与使用注意事项 -->
+      <div id="brand-pros-cons" class="grid-editorial-2" style="margin-top: 1.5rem;">
+        <div class="card-dossier" style="border-top: 4px solid var(--ocean-bright);">
+          <h3 style="font-size: 1.12rem;">核心优势</h3>
+          <ul style="margin: 0.5rem 0 0; padding-left: 1.2rem; font-size: 0.9rem; color: var(--text-secondary);">
+            {airport.advantages.map((item) => <li style="margin-bottom: 0.4rem;">{item}</li>)}
+          </ul>
+        </div>
+
+        <div class="card-dossier" style="border-top: 4px solid var(--coral-soft);">
+          <h3 style="font-size: 1.12rem;">使用限制与注意事项</h3>
+          <ul style="margin: 0.5rem 0 0; padding-left: 1.2rem; font-size: 0.9rem; color: var(--text-secondary);">
+            {airport.limitations.map((item) => <li style="margin-bottom: 0.4rem;">{item}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 / FAQ 与官方注册入口 -->
+  <section id="brand-faq-entry" class="section" style="border-bottom: none;" data-reveal>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-index">04 / FAQ & OFFICIAL ENTRY</span>
+          <h2>{airport.name}常见问题与官方注册入口</h2>
+        </div>
+        <a href={`/reviews/${airport.reviewSlug}/`} class="btn btn-outline btn-sm">阅读{airport.name}深度评测 →</a>
+      </div>
+
+      <FAQAccordion items={airport.faq} />
+
+      <div class="card-dossier" style="margin-top: 2rem;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
+          <div>
+            <span class="tag tag-orange">OFFICIAL ENTRY · 优惠码 {airport.couponCode}</span>
+            <h3 style="margin-top: 0.55rem;">前往{airport.name}官网核对实时套餐</h3>
+            <p style="margin: 0.35rem 0 0; font-size: 0.86rem; color: var(--text-secondary);">
+              {airport.discountNote}；套餐以官方结算为准（含商业推广合作，详见<a href="/disclosure/" style="color: var(--ocean-primary); text-decoration: underline;">推广披露</a>）。
+            </p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
+            <AirportAffiliateCTA slug={airport.slug} label="查看官方套餐" variant="primary" />
+            <AirportAffiliateCTA slug={airport.slug} label="注册体验" variant="dark" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
