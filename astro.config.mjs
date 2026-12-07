@@ -12,6 +12,7 @@ export default defineConfig({
       changefreq: 'weekly',
       priority: 0.7,
       lastmod: new Date('2026-12-07'),
+      xslURL: '/sitemap.xsl',
       filter: (page) => !page.includes('/404') && !page.includes('/search/'),
     }),
   ],

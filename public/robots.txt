@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://jichangjiasu.homes/sitemap.xml
 Sitemap: https://jichangjiasu.homes/sitemap-index.xml
