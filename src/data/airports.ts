@@ -289,8 +289,8 @@ export const AIRPORTS: AirportBrand[] = [
     tagline: 'IEPL 专线配合 VLESS / Trojan 协议，月付 ¥15 起及 ¥96 轻量年付可选',
     introduction:
       '可信云（Kosing Cloud）采用 IEPL 专线架构，协议支持 VLESS 与 Trojan，参考资料标注 110+ 节点。月付提供 60GB ¥15、150GB ¥25、300GB ¥50、600GB ¥100 四档，同时提供 60GB/月轻量年付 ¥96，并支持优惠码 kxy80（参考页面标注 8 折）。',
-    officialUrl: 'https://shadow_vps.kosingaff.com/#/register?code=UvY3PsfK',
-    affiliateUrl: 'https://shadow_vps.kosingaff.com/#/register?code=UvY3PsfK',
+    officialUrl: 'https://shadow_vps.kosingaff.com/#/register?code=R2ekQaIx',
+    affiliateUrl: 'https://shadow_vps.kosingaff.com/#/register?code=R2ekQaIx',
     couponCode: 'kxy80',
     discountNote: '参考页面标注 8 折',
     entryMonthlyOriginal: 15,
