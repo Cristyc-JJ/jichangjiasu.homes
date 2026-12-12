@@ -149,8 +149,8 @@ export const AIRPORTS: AirportBrand[] = [
     tagline: '全程 IPLC 物理专线与 VLESS / Trojan / Hysteria 2 现代协议，可选 ¥680/月独享专线',
     introduction:
       '光年梯（Lightyear）主打全程 IPLC 物理专线并支持 VLESS、Trojan 与 Hysteria 2 现代协议栈。参考资料标注 120+ 节点、1x 倍率且不限设备数，月付 110GB ¥18 起步，同时提供 ¥89 限时年付（50GB/月）与面向企业/重度用户的 ¥680/月（500GB）独享专线。',
-    officialUrl: 'https://Rumors.gntaff.com/#/?code=5bgItxnH',
-    affiliateUrl: 'https://Rumors.gntaff.com/#/?code=5bgItxnH',
+    officialUrl: 'https://gnt001.gntvipaff.cc/#/?code==5bgItxnH',
+    affiliateUrl: 'https://gnt001.gntvipaff.cc/#/?code==5bgItxnH',
     couponCode: 'GNT80',
     discountNote: '参考页面标注 8 折',
     entryMonthlyOriginal: 18,
