@@ -10,6 +10,7 @@ export interface AirportBrand {
   introduction: string;
   officialUrl: string;
   affiliateUrl: string;
+  affiliateUrls?: string[];
   isHttpEntry?: boolean;
   couponCode: string;
   discountNote: string;
@@ -48,8 +49,13 @@ export const AIRPORTS: AirportBrand[] = [
     tagline: '全线 IPLC 专线架构、200+ 节点与不限设备数，兼顾月付、轻量年付与一次性按量包',
     introduction:
       '边缘节点（EdgeNova）采用全线 IPLC 专线架构，参考资料标注节点规模达 200+ 且不限制设备数量，执行 1x 流量倍率。提供 ¥22/月（120GB）起步月付方案，并配合优惠码 xk808 享受参考页面标注的 8 折优惠。',
-    officialUrl: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9',
-    affiliateUrl: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    officialUrl: 'https://vip01.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    affiliateUrl: 'https://vip01.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    affiliateUrls: [
+      'https://vip02.edgenovaaff.cc/#/register?code=WWiIvxL9',
+      'https://vip03.edgenovaaff.cc/#/register?code=WWiIvxL9',
+      'https://vip01.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    ],
     couponCode: 'xk808',
     discountNote: '参考页面标注 8 折',
     entryMonthlyOriginal: 22,

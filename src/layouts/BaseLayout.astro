@@ -257,6 +257,28 @@ if (jsonLd) {
         },
         { passive: true }
       );
+
+      // 6. 多入口推广链接随机跳转
+      const randomizeAffiliateLink = (event: MouseEvent) => {
+        const target = event.target as HTMLElement | null;
+        const link = target?.closest<HTMLAnchorElement>('a[data-affiliate-urls]');
+        if (!link) return;
+        const raw = link.dataset.affiliateUrls;
+        if (!raw) return;
+        try {
+          const urls = JSON.parse(raw);
+          if (Array.isArray(urls) && urls.length > 0) {
+            const next = urls[Math.floor(Math.random() * urls.length)];
+            if (typeof next === 'string' && next.length > 0) {
+              link.href = next;
+            }
+          }
+        } catch {
+          // 保留默认 href
+        }
+      };
+      document.addEventListener('click', randomizeAffiliateLink);
+      document.addEventListener('auxclick', randomizeAffiliateLink);
     </script>
   </body>
 </html>

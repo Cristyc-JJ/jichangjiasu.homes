@@ -223,6 +223,7 @@ const jsonLd = [
         brandUrl: `/brands/${a.slug}/`,
         reviewUrl: `/reviews/${a.reviewSlug}/`,
         affiliateUrl: a.affiliateUrl,
+        affiliateUrls: a.affiliateUrls,
       })),
     }}
   >
@@ -258,7 +259,14 @@ const jsonLd = [
       const rBtn = card.querySelector('[data-field="reviewUrl"]');
       if (rBtn) rBtn.href = item.reviewUrl;
       const cta = card.querySelector('a[target="_blank"]');
-      if (cta) cta.href = item.affiliateUrl;
+      if (cta) {
+        cta.href = item.affiliateUrl;
+        if (item.affiliateUrls && item.affiliateUrls.length > 1) {
+          cta.dataset.affiliateUrls = JSON.stringify(item.affiliateUrls);
+        } else {
+          delete cta.dataset.affiliateUrls;
+        }
+      }
     }
 
     if (selA) selA.addEventListener('change', (e) => updateSlot('a', e.target.value));

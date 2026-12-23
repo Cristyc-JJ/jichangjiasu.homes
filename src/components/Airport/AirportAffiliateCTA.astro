@@ -33,6 +33,11 @@ const sizeClass = size === 'sm' ? 'btn-sm' : '';
 <div class="affiliate-cta-wrap" style={fullWidth ? 'width: 100%;' : undefined}>
   <a
     href={brand.affiliateUrl}
+    data-affiliate-urls={
+      brand.affiliateUrls && brand.affiliateUrls.length > 1
+        ? JSON.stringify(brand.affiliateUrls)
+        : undefined
+    }
     target="_blank"
     rel="nofollow sponsored noopener noreferrer"
     class:list={['btn', variantClass, sizeClass]}
